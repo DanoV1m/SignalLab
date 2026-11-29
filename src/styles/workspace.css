@@ -49,3 +49,15 @@ body{font:14px/1.6 system-ui,sans-serif}header{padding:18px max(24px,3vw);backgr
 .panel,.controls,.academy-block,.module-card,.measure-controls,.measure-controls label{min-width:0}
 .controls select,.academy select,.measure-controls select{max-width:100%}
 @media(max-width:360px){.layout{padding:10px}.panel{padding:12px}.hero{padding:16px}.module-card strong{font-size:18px}.instrument-facts strong{font-size:17px}.instrument-facts span{font-size:10px}.metrics{gap:6px}.metric{padding:10px}.buttonrow button{max-width:100%}.research-table{table-layout:fixed}.research-table th,.research-table td{overflow-wrap:anywhere}}
+
+/* Final instrument polish: consistent titles, measure chips and desktop/mobile spacing. */
+:root{--panel-shadow:0 3px 12px #0002}
+:root[data-theme=light]{--panel-shadow:0 3px 12px #25486a0c}
+.module>.panel,.hero,.module-card{box-shadow:var(--panel-shadow)}
+.chartheader{align-items:baseline}.legend{line-height:1.65}
+.module canvas{margin-block:14px}.data-disclosure[open] summary{margin-bottom:10px}
+.metric small{line-height:1.35}.metric strong{line-height:1.25}
+.module-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 2px;padding:0 2px}
+.module-title h2{font-size:clamp(20px,2.3vw,28px);letter-spacing:-.4px;margin:0}.module-title p{font-size:12px;margin:0}
+@media(max-width:540px){.module canvas{margin-block:9px}.module-title h2{font-size:21px}}
+@media print{header .buttonrow,.module-nav,.controls,.skip{display:none!important}.layout{display:block}.panel{break-inside:avoid;box-shadow:none}}

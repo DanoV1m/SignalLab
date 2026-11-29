@@ -37,3 +37,7 @@ The follow-up increases to 120 cycles / 600 visits (plus warmup and diagnostic r
 ## Heap census investigation
 
 Run #42 passed the 600-visit stress job, but normalized JS heap still rose from 2085544 to 2782384 bytes with constant 1133 DOM nodes and 90 listeners. The new protocol captures two V8 heap snapshots after normalized reset/GC, aggregates node counts and shallow self bytes by type and selected structural names, and exports only the summary. Raw snapshots and string contents are not uploaded. The census helps prioritize investigation but is not a retained-size or retaining-path analysis and does not establish a leak. Snapshot overhead and browser engine internals can affect measurements. Two small fixture tests verify aggregation and deltas.
+
+## Run #44 and controlled follow-up
+
+The census showed code +465184, object +102100, closure +100800, native +91464 and array +316 shallow bytes. Normalized JS heap 2087636 to 2781584 bytes; no uncaught errors or external requests. These categories suggest possible engine warmup and automation overhead but do not identify ownership. The new release-review job runs identical synthetic DOM actions in separate fresh pages (60 cycles, 300 visits per mode after 10 warmup cycles), comparing separate evaluate calls against one batched call. It reports heap and shallow category deltas, not retaining paths. One run per mode, order not randomized, so attribution remains provisional.

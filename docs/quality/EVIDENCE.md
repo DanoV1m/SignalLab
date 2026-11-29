@@ -38,3 +38,7 @@ Node post-GC heap grew by 0.78%; RSS by 57.9%, and Chromium JS heap by 17.7%. Th
 ## Reproduction and boundaries
 
 Use [the verified commit](https://github.com/DanoV1m/SignalLab/commit/41abb0fdb9fb9e3be491e1f81c519caa43e1b9d9), not a changing branch tip, to reproduce these measurements. Run npm test, npm run reference and npm run stress, then the hosted browser suites in [test strategy](TEST_MATRIX.md). CI is read-only and uploads artifacts; no live site is claimed. No formal accessibility or security certification.
+
+## Latest verified baseline — run #44
+
+[9c35790](https://github.com/DanoV1m/SignalLab/commit/9c35790cdddfca79b4757a032eb4c1ee315b2ba0) passed [run #44](https://github.com/DanoV1m/SignalLab/actions/runs/46246358255): 79 Node tests, 80 scientific cases / 264 comparisons, 48 browser checks, 32 targeted accessibility groups across both distributions, 552 visible-control observations, minimum selected contrast 6.418:1, 300 numerical workloads, 600 workspace visits and eight jobs. Zero uncaught JavaScript errors and external requests observed in stress. [Browser captures](https://github.com/DanoV1m/SignalLab/actions/runs/46246358255/artifacts/15303369204), [accessibility evidence](https://github.com/DanoV1m/SignalLab/actions/runs/46246358255/artifacts/15304341020), [reliability and census](https://github.com/DanoV1m/SignalLab/actions/runs/46246358255/artifacts/15303184879). Original run #36 details above are historical, not current counts. New candidate CI remains separate.

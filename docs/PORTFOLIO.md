@@ -25,3 +25,7 @@ Independent radix-2 FFT, STFT, Butterworth SOS, analytic group delay and symmetr
 Local browser computations simplify distribution but limit hard real-time guarantees. Research filters are controlled low-pass experiments; known-component SNR is not blind estimation. Memory diagnostics show increased heap/RSS despite stable DOM counts, so extended soak and retained-object profiling remain open. Physical microphone, formal accessibility/security audit and release approval remain outstanding.
 
 **Repository:** https://github.com/DanoV1m/SignalLab · [Research PR #4](https://github.com/DanoV1m/SignalLab/pull/4). This is a repository case study, not a claim that external portfolio changes were published.
+
+## Verified latest baseline
+
+[Run #44](https://github.com/DanoV1m/SignalLab/actions/runs/46246358255) passed 79 Node tests, 264 independent comparisons, 48 browser checks, 32 targeted accessibility groups and 600 workspace visits; all eight jobs. The [candidate review](quality/RELEASE_CANDIDATE.md) records remaining gates. No live deployment or formal audit claimed.

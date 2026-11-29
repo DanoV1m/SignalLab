@@ -17,6 +17,7 @@
 | [Accessibility engineering](quality/ACCESSIBILITY.md) | Keyboard, contrast, redundant traces and numeric alternatives |
 | [Test strategy](quality/TEST_MATRIX.md) | Test coverage, commands, acceptance gates and limitations |
 | [Portfolio case study](PORTFOLIO.md) | Problem, implementation and outcomes |
+| [Release candidate review](quality/RELEASE_CANDIDATE.md) | Weighted scorecard, candidate gates and algorithm map |
 | [Release checklist](RELEASE.md) | Owner approval and publication steps |
 | [Changelog](CHANGELOG.md) | Development history |
 | [Contributing](CONTRIBUTING.md) | Development and testing conventions |

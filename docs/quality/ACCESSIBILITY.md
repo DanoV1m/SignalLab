@@ -9,3 +9,7 @@ Run `python tests/e2e/accessibility.py` after installing Playwright 1.51 and Chr
 ## Run #42 follow-up
 
 The initial contrast test failed because its six-digit-only parser misread the valid light theme token `#fff`. The replacement explicitly supports three- and six-digit hex and rejects unsupported or nonfinite values; the original 4.5:1 threshold remains unchanged. Small viewport controls also receive explicit shrink constraints. This is a test correction, not a claim that every contrast pair has passed; verify on the new commit.
+
+## Verified run #44
+
+Both distributions passed 16 targeted groups each and 276 visible-control observations each. Minimum of the seven selected contrast pairs across themes was 6.418:1. Reflow at 320px passed. [CI evidence](https://github.com/DanoV1m/SignalLab/actions/runs/46246358255/artifacts/15304341020). Manual screen-reader and zoom testing remain required.

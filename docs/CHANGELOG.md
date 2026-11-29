@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — final engineering sprint
+- Clarify workspace controller, coalesce redraws and avoid unchanged summary mutations.
+- Refine instrument titles and layout; collect 15 actual desktop/mobile screenshots.
+- Compare identical synthetic workloads with separate vs batched evaluation calls.
+- Add evidence-weighted candidate review and explicit release gates.
+
 ## Unreleased — accessibility gate and heap investigation
 - Correct shorthand hex contrast parsing without weakening the acceptance threshold.
 - Improve small-screen grid and control reflow.
