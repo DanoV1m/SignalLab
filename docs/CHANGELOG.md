@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — accessibility gate and heap investigation
+- Correct shorthand hex contrast parsing without weakening the acceptance threshold.
+- Improve small-screen grid and control reflow.
+- Add synthetic heap census and fixture tests; publish aggregate counts and shallow sizes only.
+
 ## Unreleased — accessible instrument polish
 - Add stable theme name, workspace focus, non-color trace patterns and cursor measurement table.
 - Add prediction validation semantics and targeted accessibility checks for both distributions.

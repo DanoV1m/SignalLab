@@ -1,5 +1,5 @@
 """Targeted Chromium checks, not full conformance."""
-import json,pathlib,subprocess,threading,functools,http.server
+import json,pathlib,subprocess,threading,functools,http.server,math
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 subprocess.run(['node',str(ROOT/'scripts/build.cjs')],check=True)
@@ -22,10 +22,10 @@ try:
     assert theme.get_attribute('aria-pressed')==str(light).lower()
     ratios=page.evaluate("""()=>{
      const s=getComputedStyle(document.documentElement),get=n=>s.getPropertyValue(n).trim();
-     const lum=c=>{const a=c.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+     const lum=c=>{if(!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(c))throw Error('Unsupported color token '+c);let hex=c.slice(1);if(hex.length===3)hex=[...hex].map(v=>v+v).join('');const a=hex.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2];};
      return [['--text','--panel'],['--muted','--panel'],['--cyan','--panel'],['--text','--field'],['--note-text','--note'],['--warn-text','--warn-bg'],['--graph-text','--instrument-surface']].map(([a,b])=>{const x=lum(get(a)),y=lum(get(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);});
     }""")
-    assert min(ratios)>=4.5,ratios
+    assert len(ratios)==7 and all(math.isfinite(r) and r>=4.5 for r in ratios),ratios
     minimum=min(minimum,min(ratios));checks+=1
     for name in ['dashboard','analyze','filter','math','academy']:
      page.locator(f'[data-nav={name}]').focus();page.keyboard.press('Enter')

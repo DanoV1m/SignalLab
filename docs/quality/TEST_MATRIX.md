@@ -47,3 +47,5 @@ The verified [evidence register](EVIDENCE.md) summarizes run #36, including 74 N
 Audio safety follow-up: five policy regressions and browser tests for malformed file recovery, canceled decode completion and simulated track disconnect in both distributions. Extended synthetic stress uses normalized resets and observes external requests. See [security notes](../SECURITY.md).
 
 Targeted accessibility suite checks both distributions, selected color token pairs, visible control naming, keyboard focus and 320px reflow. See [accessibility scope](ACCESSIBILITY.md).
+
+Contrast regression: accept valid three- and six-digit hex tokens, reject nonfinite ratios, preserve 4.5:1 target. The reliability job adds two Python census fixture checks and aggregate synthetic V8 heap snapshot comparison; no raw heap data is uploaded.

@@ -1,6 +1,7 @@
 """Repeated synthetic browser interaction and post-GC JS heap diagnostics (Chromium only)."""
 import json, pathlib, subprocess, threading, functools, http.server, time
 from urllib.parse import urlparse
+from heap_census import capture,compare
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 subprocess.run(['node',str(ROOT/'scripts/build.cjs')],check=True)
@@ -45,11 +46,15 @@ try:
    timings.append((time.perf_counter()-start)*1000)
   for i in range(3): cycle(i)
   timings.clear();snapshot(0)
+  baseline_census=capture(cdp)
   for i in range(120):
    cycle(i+3)
    if (i+1)%20==0:snapshot(i+1)
   assert not errors,errors
   assert not external,external
+  profile=compare(baseline_census,capture(cdp))
+  (ROOT/'dist'/'heap-census.json').write_text(json.dumps(profile,indent=2)+'\n')
+  print(json.dumps(profile,indent=2))
   report=dict(browser=browser.version,cycles=120,workspace_visits=600,record_samples=4096,elapsed_ms=sum(timings),snapshots=snapshots,uncaught_js_errors=len(errors),external_http_requests=len(external),scope='Chromium synthetic UI cycles; CDP post-GC JS heap and DOM counters after normalized reset; excludes GPU/native memory and physical audio')
   print(json.dumps(report,indent=2))
   (ROOT/'dist'/'browser-stress.json').write_text(json.dumps(report,indent=2)+'\n')

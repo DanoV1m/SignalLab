@@ -44,3 +44,8 @@ body{font:14px/1.6 system-ui,sans-serif}header{padding:18px max(24px,3vw);backgr
 .module-nav button,.buttonrow button{min-height:44px}
 @media(max-width:540px){.data-disclosure{padding:8px}.research-table td,.research-table th{padding:6px;font-size:12px}}
 @media(forced-colors:active){.module-nav button[aria-current=page]{border:2px solid Highlight}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid Highlight}}
+
+/* Small-viewport reflow: allow grid children and native select controls to shrink. */
+.panel,.controls,.academy-block,.module-card,.measure-controls,.measure-controls label{min-width:0}
+.controls select,.academy select,.measure-controls select{max-width:100%}
+@media(max-width:360px){.layout{padding:10px}.panel{padding:12px}.hero{padding:16px}.module-card strong{font-size:18px}.instrument-facts strong{font-size:17px}.instrument-facts span{font-size:10px}.metrics{gap:6px}.metric{padding:10px}.buttonrow button{max-width:100%}.research-table{table-layout:fixed}.research-table th,.research-table td{overflow-wrap:anywhere}}
