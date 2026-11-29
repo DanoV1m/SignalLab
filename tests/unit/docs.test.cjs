@@ -12,10 +12,12 @@ function markdown(dir){
  }
  return out;
 }
-test('all supplementary Markdown lives under docs',()=>{
+test('root agent instructions are present and all supplementary Markdown lives under docs',()=>{
  const files=markdown(root).map(p=>path.relative(root,p).split(path.sep).join('/'));
  assert.ok(files.includes('README.md'));
- assert.deepEqual(files.filter(p=>p!=='README.md'&&!p.startsWith('docs/')),[]);
+ assert.ok(files.includes('AGENTS.md'));
+ // Root AGENTS.md is an agent configuration file, not supplementary documentation.
+ assert.deepEqual(files.filter(p=>p!=='README.md'&&p!=='AGENTS.md'&&!p.startsWith('docs/')),[]);
  for(const name of ['CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','reference/WEB.md'])assert.ok(files.includes('docs/'+name),name);
 });
 test('relative documentation links and image paths resolve',()=>{
