@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "heading": "## SignalLab DSP guidance",
+  "required_paths": [
+    "README.md",
+    "package.json",
+    "tests/unit/docs.test.cjs",
+    "docs/ENGINEERING.md",
+    ".github/workflows/test.yml"
+  ]
+}
