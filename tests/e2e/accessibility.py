@@ -52,6 +52,20 @@ try:
     page.locator(f'[data-nav={name}]').click();page.wait_for_timeout(80)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
    checks+=1
+   page.locator('[data-nav=analyze]').click()
+   toggle=page.locator('#controlsToggle')
+   assert toggle.is_visible() and toggle.get_attribute('aria-expanded')=='false'
+   assert not page.locator('#freq').is_visible()
+   toggle.focus();page.keyboard.press('Enter')
+   assert toggle.get_attribute('aria-expanded')=='true' and page.locator('#freq').is_visible()
+   page.locator('#freq').fill('500')
+   page.wait_for_function("document.getElementById('freqOut').textContent==='500 Hz'")
+   toggle.click();assert not page.locator('#freq').is_visible()
+   toggle.click();assert page.locator('#freq').input_value()=='500'
+   page.locator('[data-nav=filter]').click();assert toggle.get_attribute('aria-expanded')=='false'
+   page.set_viewport_size({'width':1280,'height':900})
+   assert not toggle.is_visible() and page.locator('#freq').is_visible()
+   checks+=1
    assert not errors,errors
    results.append(dict(entry=entry,check_groups=checks,visible_control_observations=scanned,min_tested_token_contrast=minimum,uncaught_js_errors=len(errors)))
    page.screenshot(path=str(ROOT/'dist'/('accessibility-modular.png' if entry=='web/' else 'accessibility-portable.png')),full_page=True)

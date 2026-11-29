@@ -5,6 +5,19 @@
  const modules=Object.keys(names),nav=[...document.querySelectorAll('[data-nav]')];
  const get=id=>document.getElementById(id),theme=get('themeToggle'),workspace=get('workspace');
  let redrawPending=false;
+ const narrow=matchMedia('(max-width: 900px)'),toggle=get('controlsToggle'),fields=get('controlFields');
+ let mobileExpanded=false;
+ function syncControls(){
+  const isNarrow=narrow.matches;
+  toggle.hidden=!isNarrow;
+  if(isNarrow&&!mobileExpanded&&fields.contains(document.activeElement))toggle.focus({preventScroll:true});
+  fields.hidden=isNarrow&&!mobileExpanded;
+  toggle.setAttribute('aria-expanded',String(!fields.hidden));
+  toggle.textContent=fields.hidden?'Signal settings — show':'Signal settings — hide';
+ }
+ toggle.addEventListener('click',()=>{mobileExpanded=!mobileExpanded;syncControls();redraw();});
+ narrow.addEventListener('change',()=>{syncControls();redraw();});
+ syncControls();
  function read(key){try{return localStorage.getItem(key);}catch{return null;}}
  function write(key,value){try{localStorage.setItem(key,value);}catch{}}
  function copyText(target,source){
@@ -31,6 +44,7 @@
   }
   const full=id==='dashboard'||id==='academy';
   get('signalControls').hidden=full;
+  if(narrow.matches){mobileExpanded=false;syncControls();}
   document.querySelector('.layout').classList.toggle('full',full);
   workspace.setAttribute('aria-label','Workspace: '+names[id]);
   if(focus)focusWorkspace();

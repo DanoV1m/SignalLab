@@ -24,14 +24,18 @@ Same 100-point rubric as [baseline review](EXCELLENCE_REVIEW.md); simulated prof
 
 ## Candidate acceptance gates
 
-- [ ] All nine CI jobs on the final candidate commit, including visual/memory comparison.
-- [ ] Review the 15 actual screenshots for layout and trace readability; visual artifacts are not proof of pixel-perfect quality.
-- [ ] Interpret driver-vs-batched synthetic memory report; identify unresolved issues, do not assert leak-free operation.
-- [ ] Verify external portfolio/profile evidence updates and their own CI, if accessible.
+- [x] All nine CI jobs on previous candidate 20dfbdb ([run #46](https://github.com/DanoV1m/SignalLab/actions/runs/46254709929)); new mobile revision requires fresh CI.
+- [x] Review prior 15 captures; mobile settings caused long scroll. New responsive disclosure addresses this finding; new screenshots require review.
+- [x] Interpret previous driver-vs-batched report: +105760 vs +104364 bytes, similar growth; root cause unresolved. No leak-free claim.
+- [ ] Verify external portfolio/profile evidence updates and their own CI, if accessible; branches separate.
 - [ ] Manual physical microphone, screen reader, zoom and longer-duration use on real devices.
 - [ ] Decide license and release version with owner.
 - [ ] Explicit owner approval before merge, tag, release or deployment. No change of permissions.
 - [ ] If later approved, verify deployment and rollback separately; do not activate live hosting now.
+
+## Manual release acceptance protocol
+
+Record browser/version, operating system, device, exact commit, observed outcome and any issue. Test real microphone permission grant/denial, stop and device disconnect, local WAV and malformed file recovery, 30–60 minute session with changing controls, keyboard navigation, screen reader announcements, 200% zoom, mobile portrait/landscape and downloadable CSV/report. No physical tests have been performed by CI. Obtain owner review and approval before merge, tag or deployment.
 
 ## Algorithm boundary map
 

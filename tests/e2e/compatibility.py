@@ -51,6 +51,11 @@ try:
   for mod in ['dashboard','analyze','filter','math','academy']:
    page.locator(f'[data-nav={mod}]').click();page.wait_for_timeout(100)
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),mod
+  page.locator('[data-nav=analyze]').click()
+  assert page.locator('#controlsToggle').is_visible() and not page.locator('#freq').is_visible()
+  page.locator('#controlsToggle').click();assert page.locator('#freq').is_visible()
+  page.locator('#controlsToggle').click();assert not page.locator('#freq').is_visible()
+  page.set_viewport_size({'width':1280,'height':900});assert page.locator('#freq').is_visible()
   assert not errors,errors
   report={'browser':args.browser,'version':browser.version,'scope':'synthetic synchronous render calls, excludes paint and interaction latency','timings':timings,'math_cache_pair':paired,'math_canvas_pair':canvas_pair}
   print(json.dumps(report,indent=2))

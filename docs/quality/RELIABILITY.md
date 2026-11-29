@@ -41,3 +41,7 @@ Run #42 passed the 600-visit stress job, but normalized JS heap still rose from 
 ## Run #44 and controlled follow-up
 
 The census showed code +465184, object +102100, closure +100800, native +91464 and array +316 shallow bytes. Normalized JS heap 2087636 to 2781584 bytes; no uncaught errors or external requests. These categories suggest possible engine warmup and automation overhead but do not identify ownership. The new release-review job runs identical synthetic DOM actions in separate fresh pages (60 cycles, 300 visits per mode after 10 warmup cycles), comparing separate evaluate calls against one batched call. It reports heap and shallow category deltas, not retaining paths. One run per mode, order not randomized, so attribution remains provisional.
+
+## Run #46 controlled comparison
+
+Separate evaluations: 1517552 to 1623312 bytes (+105760); batched: 1497860 to 1602224 bytes (+104364), each 60 cycles / 300 visits after warmup. Similar growth does not establish the driver as the sole cause. Full stress: 2088212 to 2785136 bytes, zero uncaught errors and observed external requests. Further replicated longer-duration tests and retaining paths remain outstanding. [Evidence](https://github.com/DanoV1m/SignalLab/actions/runs/46254709929/artifacts/15307243506).

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — release readiness
+- Add a responsive keyboard-operable settings disclosure; retain values and desktop control visibility.
+- Test disclosure state, changes, navigation and resizing in both distributions and three browser engines.
+- Record run #46 evidence and explicit manual release protocol.
+
 ## Unreleased — final engineering sprint
 - Clarify workspace controller, coalesce redraws and avoid unchanged summary mutations.
 - Refine instrument titles and layout; collect 15 actual desktop/mobile screenshots.

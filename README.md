@@ -102,6 +102,10 @@ The targeted [accessibility suite](docs/quality/ACCESSIBILITY.md) checks keyboar
 
 [Run #44](https://github.com/DanoV1m/SignalLab/actions/runs/46246358255) passed all eight jobs (79 Node tests, 264 scientific comparisons, 48 smoke checks, 32 targeted accessibility groups and 600 workspace visits). See [candidate review](docs/quality/RELEASE_CANDIDATE.md) for evidence-weighted scoring and release gates. New candidate changes require their own verification; no release or deployment is authorized.
 
+## Release readiness
+
+[Verified candidate 20dfbdb](https://github.com/DanoV1m/SignalLab/actions/runs/46254709929) passed nine jobs, 79 Node tests, 264 comparisons, 48 browser checks, 32 targeted accessibility groups, 300 numerical workloads and 1200 visits across stress and controlled memory experiments. [15 real CI captures](https://github.com/DanoV1m/SignalLab/actions/runs/46254709929/artifacts/15307243506). The mobile disclosure revision requires fresh CI; memory root cause and manual device validation remain open. [Acceptance checklist](docs/quality/RELEASE_CANDIDATE.md).
+
 ## Engineering handbook
 
 [Documentation index](docs/README.md) · [Test strategy](docs/quality/TEST_MATRIX.md) · [Historical verification](docs/VERIFICATION.md) · [Contributing](docs/CONTRIBUTING.md) · [Security](docs/SECURITY.md) · [Changelog](docs/CHANGELOG.md) · [Release checklist](docs/RELEASE.md).

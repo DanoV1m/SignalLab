@@ -61,3 +61,15 @@ body{font:14px/1.6 system-ui,sans-serif}header{padding:18px max(24px,3vw);backgr
 .module-title h2{font-size:clamp(20px,2.3vw,28px);letter-spacing:-.4px;margin:0}.module-title p{font-size:12px;margin:0}
 @media(max-width:540px){.module canvas{margin-block:9px}.module-title h2{font-size:21px}}
 @media print{header .buttonrow,.module-nav,.controls,.skip{display:none!important}.layout{display:block}.panel{break-inside:avoid;box-shadow:none}}
+
+/* The settings disclosure preserves DOM order, values and desktop layout. */
+.control-fields{display:contents}
+.control-fields[hidden],.mobile-controls-toggle[hidden]{display:none!important}
+.mobile-controls-toggle{width:100%;text-align:left;min-height:44px;border-color:var(--instrument-edge);font-weight:650}
+.mobile-controls-toggle::after{content:'+';float:right;font-size:18px;line-height:1.2}
+.mobile-controls-toggle[aria-expanded=true]::after{content:'−'}
+@media(max-width:900px){
+ .controls>.mobile-controls-toggle{grid-column:1/-1}
+ .control-fields>div:first-child,.control-fields>div:nth-child(2),.control-fields>.buttonrow{grid-column:1/-1}
+}
+@media(max-width:540px){.controls:has(.control-fields[hidden]){padding:8px}.mobile-controls-toggle{margin:0}}
