@@ -64,7 +64,7 @@ try:
    toggle.click();assert page.locator('#freq').input_value()=='500'
    page.locator('[data-nav=filter]').click();assert toggle.get_attribute('aria-expanded')=='false'
    page.set_viewport_size({'width':1280,'height':900})
-   assert not toggle.is_visible() and page.locator('#freq').is_visible()
+   page.locator('#freq').wait_for(state='visible');assert not toggle.is_visible()
    checks+=1
    assert not errors,errors
    results.append(dict(entry=entry,check_groups=checks,visible_control_observations=scanned,min_tested_token_contrast=minimum,uncaught_js_errors=len(errors)))
