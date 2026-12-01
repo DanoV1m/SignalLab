@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),I=require('../../src/dsp/intelligence-v3.js');
+const n=2048,fs=8192,k=64,f=k*fs/n;
+function record(tones=[[k,1]],dc=0){return Float64Array.from({length:n},(_,i)=>dc+tones.reduce((v,[b,A])=>v+A*Math.sin(2*Math.PI*b*i/n),0));}
+test('clean signal retains bypass',()=>{const r=I.assess(record(),fs,f);a.equal(r.recommendation.name,'Bypass');a.equal(r.peaks.length,0);});
+test('harmonic found and notch recommended',()=>{const r=I.assess(record([[k,1],[2*k,.1]]),fs,f);a.equal(r.peaks[0].kind,'harmonic');a.equal(r.peaks[0].hz,512);a.ok(Math.abs(r.peaks[0].relativeDb+20)<1e-8);a.equal(r.recommendation.name,'Notch');a.ok(Math.abs(r.recommendation.targetGainDb)<=1);a.ok(r.recommendation.improvementDb>=3&&r.recommendation.improvementDb<=100.0001);});
+test('adjacent coherent interference is detected but not removed at expense of target',()=>{const r=I.assess(record([[k,1],[k+1,.3]]),fs,f);a.equal(r.peaks[0].bin,k+1);a.equal(r.peaks[0].kind,'other tone');a.ok(Math.abs(r.recommendation.targetGainDb)<=1);});
+test('DC accounted separately',()=>{const r=I.assess(record([[k,1]],2),fs,f);a.ok(Math.abs(r.dcPower-4)<1e-10);a.ok(r.residualPower<1e-20);});
+test('stronger interferer does not replace supplied target',()=>{const r=I.assess(record([[k,1],[2*k,2]]),fs,f);a.equal(r.targetHz,f);a.equal(r.peaks[0].hz,512);});
+test('broadband-like unresolved power yields bypass',()=>{const r=I.assess(record([[k,1],...Array.from({length:50},(_,i)=>[100+i*2,.02])]),fs,f);a.equal(r.recommendation.name,'Bypass');a.ok(r.unresolvedPower>r.residualPower*.2);});
+test('report JSON finite and input unmodified',()=>{const x=record([[k,1],[2*k,.1],[k+1,.02]]),before=x.slice();const r=I.assess(x,fs,f);a.deepEqual(x,before);a.deepEqual(JSON.parse(JSON.stringify(r)),r);});
+for(const [name,fn] of [['zero target',()=>I.assess(record([]),fs,f)],['off-grid',()=>I.assess(record(),fs,f+.1)],['DC target',()=>I.assess(record(),fs,0)],['Nyquist target',()=>I.assess(record(),fs,fs/2)],['bad sample rate',()=>I.assess(record(),0,f)],['bad threshold',()=>I.assess(record(),fs,f,{thresholdDb:0})],['bad gain tolerance',()=>I.assess(record(),fs,f,{lossLimitDb:0})],['nonfinite record',()=>I.assess(record([[k,Infinity]]),fs,f)],['excessive amplitude',()=>I.assess(record([[k,1e8]]),fs,f)],['short record',()=>I.assess([1,2],fs,f)]])test('reject '+name,()=>a.throws(fn,RangeError));

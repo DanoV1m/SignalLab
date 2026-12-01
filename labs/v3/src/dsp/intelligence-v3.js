@@ -1,0 +1,21 @@
+(function(root,factory){const node=typeof module==='object'&&module.exports;const api=factory(...(node?[require('../../baseline/dsp.js'),require('./spectral-v3.js'),require('./filters-v3.js'),require('./iir-v3.js')]:[root.DSP,root.SpectralV3,root.FiltersV3,root.IIRV3]));if(node)module.exports=api;else root.IntelligenceV3=api;})(globalThis,(D,S,F,I)=>{
+'use strict';
+// Coherent, stationary, synthetic tone assessment. No blind identification of a desired signal.
+function assess(x,fs,targetHz,{thresholdDb=-40,lossLimitDb=1}={}){
+ if(!x||![1024,2048,4096,8192].includes(x.length)||!Number.isFinite(fs)||fs<100||fs>192000||!Number.isFinite(targetHz)||targetHz<=0||targetHz>=fs/2||!Number.isFinite(thresholdDb)||thresholdDb> -10||thresholdDb< -100||!Number.isFinite(lossLimitDb)||lossLimitDb<=0||lossLimitDb>6)throw new RangeError('Invalid assessment settings');
+ for(const v of x)if(!Number.isFinite(v)||Math.abs(v)>1e6)throw new RangeError('Invalid or excessive sample');
+ const n=x.length,df=fs/n,k=Math.round(targetHz/df);if(k<2||k>=n/2-1||Math.abs(k*df-targetHz)>df*1e-8)throw new RangeError('Target must be a resolved coherent interior FFT bin');
+ const s=S.spectrum(x,fs,D.fft,{window:'rect'}),a=s.bins[k].amplitude;if(a<1e-10)throw new RangeError('Target is absent or below numerical floor');
+ const power=b=>b.psd*df,targetPower=power(s.bins[k]);const peaks=[];let residual=0,dcPower=power(s.bins[0]);
+ for(let j=1;j<s.bins.length;j++){if(j===k)continue;const b=s.bins[j],p=power(b);residual+=p;const db=20*Math.log10(b.amplitude/a);if(db>=thresholdDb&&(j-1===k||b.amplitude>=s.bins[j-1].amplitude)&& (j===s.bins.length-1||j+1===k||b.amplitude>s.bins[j+1].amplitude))peaks.push({bin:j,hz:b.f,relativeDb:db,kind:j%k===0?'harmonic':'other tone',power:p});}
+ peaks.sort((a,b)=>b.power-a.power||a.bin-b.bin);const top=peaks.slice(0,12),peakPower=top.reduce((v,b)=>v+b.power,0);const unresolved=Math.max(0,residual-peakPower),ratio=residual/targetPower;
+ const candidates=[{name:'Bypass',sections:[{a:[1],b:[1]}]}];
+ // The cutoff is between target and nearest detected tone, never guessed from strongest peak alone.
+ const above=top.filter(b=>b.bin>k).sort((a,b)=>a.bin-b.bin)[0],below=top.filter(b=>b.bin<k).sort((a,b)=>b.bin-a.bin)[0];
+ for(const [name,other,mode] of [['Butterworth low-pass',above,'low'],['Butterworth high-pass',below,'high']])if(other)candidates.push({name,cutoff:(targetHz+other.hz)/2,sections:I.butterworth({fs,fc:(targetHz+other.hz)/2,order:8,mode})});
+ for(const b of top.slice(0,4))if(b.hz<fs/2)for(const q of [4,20,80])candidates.push({name:'Notch',cutoff:b.hz,q,sections:I.biquad({fs,fc:b.hz,q,mode:'notch'})});
+ const rows=candidates.map(c=>{const gain=F.evaluate(c.sections,fs,targetHz).magnitude;let remaining=0;for(let j=1;j<s.bins.length;j++){if(j===k)continue;const p=power(s.bins[j]);if(p===0)continue;remaining+=p*F.evaluate(c.sections,fs,s.bins[j].f).magnitude**2;}const targetGainDb=20*Math.log10(gain),after=remaining/(targetPower*gain**2),improvementDb=ratio>1e-12?10*Math.log10(ratio/Math.max(after,1e-12)):null;return {name:c.name,cutoffHz:c.cutoff??null,q:c.q??null,targetGainDb,improvementDb,predictionFloorApplied:after<1e-12,eligible:Number.isFinite(targetGainDb)&&Math.abs(targetGainDb)<=lossLimitDb};});
+ const best=rows.filter(r=>r.eligible&&Number.isFinite(r.improvementDb)).sort((a,b)=>b.improvementDb-a.improvementDb)[0];const recommendation=best&&best.improvementDb>=3&&ratio>=10**(thresholdDb/10)&&top.length&&unresolved<=residual*.2?best:rows[0];
+ return {schema:'signallab-intelligence/1',sampleRateHz:fs,recordSamples:n,targetHz,binSpacingHz:df,thresholdDb,lossLimitDb,dcPower,targetPower,residualPower:residual,unresolvedPower:unresolved,peaks:top,candidates:rows,recommendation,limitations:['Target frequency is supplied, not inferred. Assumes coherent stationary synthetic tones; leakage and broadband noise may invalidate interpretation.','Predicted steady-state spectral power; excludes DC, startup transients and phase distortion. Residual-to-target ratio is floored at 1e-12 (-120 dB) for improvement estimates.','Recommendation requires at least 3 dB predicted improvement, target gain within tolerance, and resolved peaks covering at least 80% of residual power. Bypass if uncertain.']};
+}
+return {assess};});

@@ -13,7 +13,7 @@ root=Path(__file__).resolve().parents[2]
 build=root/'dist'/'index.html'
 build.parent.mkdir(exist_ok=True)
 subprocess.run(['node',str(root/'scripts'/'build.cjs'),str(build)],check=True)
-html=build.read_text()
+html=build.read_text(encoding='utf-8')
 server=None
 if args.hosted:
  server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root if args.modular else build.parent)))
@@ -50,7 +50,7 @@ with sync_playwright() as p:
  assert abs(float(page.locator('#peak').inner_text().split()[0])-500)<=float(page.locator('#resolution').inner_text().split()[0]), page.locator('#peak').inner_text()
  with page.expect_download() as csv: page.locator('#csv').click()
  assert csv.value.suggested_filename.endswith('.csv')
- assert Path(csv.value.path()).read_text().startswith('time_seconds,input,filtered')
+ assert Path(csv.value.path()).read_text(encoding='utf-8').startswith('time_seconds,input,filtered')
  page.locator('#clearAudio').click(); print('PASS WAV decoding and CSV export',flush=True)
  if args.hosted:
   page.reload(wait_until='load'); assert page.locator('html').get_attribute('data-theme')=='light'

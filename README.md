@@ -97,3 +97,11 @@ All supplementary Markdown documentation lives under `docs/`; the root README is
 Read the [engineering handbook](docs/README.md) for the complete map, [test strategy](docs/quality/TEST_MATRIX.md), [contributing guide](docs/CONTRIBUTING.md), [privacy and security notes](docs/SECURITY.md), [changelog](docs/CHANGELOG.md) and [release checklist](docs/RELEASE.md).
 
 Physical microphone tests, non-Chromium browsers, prolonged browser workloads and formal accessibility/security audits remain open. No license has been selected. No deployment or portfolio changes are performed by CI.
+
+## V3 release candidate — advanced DSP laboratory
+
+The sandboxed V3 laboratory preserves the original five workspaces and adds extended FIR/IIR design, Welch/STFT, signal-quality metrics, streaming, adaptive filtering and coherent-tone filter recommendations. Open the V3 laboratory link in the existing application.
+
+[Capabilities and architecture](docs/SIGNALLAB_V3.md) · [Intelligence methodology](docs/reference/V3_INTELLIGENCE.md) · [Acceptance gates](docs/quality/V3_ACCEPTANCE.md)
+
+Release candidate only; final CI evidence belongs to the exact candidate commit, not the baseline badge above. No automatic deployment.
