@@ -1,13 +1,14 @@
 {
   "name": "signallab",
-  "version": "2.0.0",
+  "version": "3.0.0-rc.1",
   "private": true,
   "description": "Browser-based DSP engineering workbench",
   "scripts": {
-    "test": "node --test tests/unit/dsp.test.cjs tests/unit/layout.test.cjs tests/unit/docs.test.cjs",
+    "test": "node --test tests/unit/dsp.test.cjs tests/unit/layout.test.cjs tests/unit/docs.test.cjs && npm run test:v3",
     "build": "node scripts/build.cjs",
     "benchmark": "node tests/performance/benchmark.cjs",
-    "serve": "python -m http.server 8000"
+    "serve": "python -m http.server 8000",
+    "test:v3": "node labs/v3/scripts/run-tests.cjs"
   },
   "engines": {
     "node": ">=22"

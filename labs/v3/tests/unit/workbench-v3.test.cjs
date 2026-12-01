@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict'),W=require('../../src/ui/workbench-v3.js');
+const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+const r=W.analyze();
+test('coherent synthetic input quality',()=>{near(r.fundamentalHz,256);near(r.quality.thd,.1);near(r.quality.snrDb,20*Math.log10(50));near(r.quality.sinadDb,-10*Math.log10(.1**2+.02**2));});
+test('bypass is exact independent array',()=>{assert.deepEqual(r.input,r.output);assert.notEqual(r.input,r.output);});
+for(const filter of ['fir','butterworth','notch'])test(`filter chain ${filter}`,()=>{const v=W.analyze({filter});assert.equal(v.output.length,v.input.length);assert.ok(v.output.every(Number.isFinite));assert.notDeepEqual(v.output,v.input);assert.equal(v.bode.length,256);if(filter!=='fir')assert.equal(v.stability.stable,true);});
+test('Welch and STFT frame count',()=>{assert.equal(r.welch.frames,15);assert.equal(r.stft.frames.length,15);near(r.raw.binSpacingHz,4);});
+test('JSON report identifies input quality and limitations',()=>{const v=JSON.parse(JSON.stringify(W.report(r)));assert.equal(v.schema,'signallab-v3-preview/1');near(v.inputQuality.thd,.1);assert.ok(v.limitations.some(x=>x.includes('unfiltered')));});
+test('JSON handles infinite ratios explicitly',()=>{const v=W.report(W.analyze({harmonic:0,interference:0}));assert.equal(v.inputQuality.snrDb,'Infinity');assert.ok(v.inputQuality.thdDb==='-Infinity'||v.inputQuality.thdDb < -250);});
+test('CSV sample counts and units',()=>{const rows=W.csv(r).trim().split('\n');assert.equal(rows.length,2049);assert.equal(rows[0],'time_s,input,output');near(Number(rows[2].split(',')[0]),1/8192);});
+for(const opts of [{fs:0},{n:100},{k:205},{k:1},{harmonic:-1},{interference:NaN},{filter:'bad'},{window:'bad'},{cutoff:4096}])test(`reject ${JSON.stringify(opts)}`,()=>assert.throws(()=>W.analyze(opts),RangeError));
