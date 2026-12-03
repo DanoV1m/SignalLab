@@ -32,7 +32,7 @@ The six original numerical experiments and report format are unchanged. The new 
 - 7 browser-launcher unit tests.
 - Chromium: 13 chart fixture checks, 11 native audio fixture checks, 10 original offline smoke checks, 45 V3 offline preview checks, 47 design checks, 23 instrument checks and 33 academy checks (including actual PNG downloads in both themes).
 - Deterministic generated HTML verified by the Node suite and build.
-- Actual Chromium screenshots are in `assets/screenshots/`. They show synthetic inputs and are not calibrated measurements.
+- Actual Chromium screenshots are in `docs/assets/screenshots/`. They show synthetic inputs and are not calibrated measurements.
 
 The environment blocks localhost navigation, so hosted original/preview/integration runs could not complete here. The offline checks load the real self-contained HTML with Playwright `set_content`. The hosted modular design run remains pending; a virtual origin was also blocked by the browser policy and is not part of the delivered test. Firefox/WebKit were not available in this environment; the preceding RC1 owner run is not evidence of redesigned browser parity. Physical microphone, full WCAG conformance, long-running performance and formal security auditing are not certified. CI now includes the portable and hosted modular design gate on all three engines; remote execution and deployment safety remain pending.
 

@@ -1,4 +1,4 @@
-'use strict';const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),W=require('../../src/ui/workbench-v3.js'),O=require('../../scripts/prepare-overlay.cjs');
+'use strict';const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),W=require('../../src/ui/workbench-v3.js'),O=require('../../scripts/legacy/prepare-overlay.cjs');
 const near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
 for(const firMode of ['low','high','band','stop'])test('configurable FIR '+firMode,()=>{const r=W.analyze({filter:'fir',firMode,taps:127});assert.equal(r.output.length,2048);assert.ok(r.output.every(Number.isFinite));near(r.bode.find(b=>b.magnitude>.8).groupDelaySamples,63);});
 for(const filter of ['butterworth-high','allpass','band','notch'])test('configurable IIR '+filter,()=>{const r=W.analyze({filter,order:9,q:8});assert.ok(r.stability.stable);assert.ok(r.output.every(Number.isFinite));if(filter==='allpass')for(const b of r.bode)near(b.magnitude,1);});

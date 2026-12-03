@@ -6,7 +6,7 @@
 
 Signal-processing exercises often separate mathematical derivation from interactive numerical investigation. SignalLab joins signal synthesis, spectral analysis, filter design and controlled experiments in a local browser workbench. It is educational software, not calibrated instrumentation.
 
-<img src="../assets/screenshots/analyzer-dark.png" alt="Actual analyzer interface with synthetic signal and filter controls" width="960">
+<img src="assets/screenshots/analyzer-dark.png" alt="Actual analyzer interface with synthetic signal and filter controls" width="960">
 
 ## Engineering contributions
 
@@ -21,7 +21,7 @@ Signal-processing exercises often separate mathematical derivation from interact
 
 ## Architecture
 
-<img src="../assets/diagrams/architecture-v31.svg" alt="Main workbench, isolated advanced DSP and verification paths" width="960">
+<img src="assets/diagrams/architecture-v31.svg" alt="Main workbench, isolated advanced DSP and verification paths" width="960">
 
 Independent numerical modules, UI state controllers and deterministic packaging permit testing without external runtime dependencies. See [architecture](architecture/README.md), [mathematical foundation](ENGINEERING.md) and [design validation](quality/V31_DESIGN.md).
 

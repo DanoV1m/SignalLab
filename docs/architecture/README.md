@@ -2,7 +2,7 @@
 
 SignalLab is a static browser instrument. Four workspaces and a dashboard share one sample record; numerical kernels can also be imported in Node independently of the DOM.
 
-![System layers](../../assets/diagrams/architecture.svg)
+![System layers](../assets/diagrams/architecture.svg)
 
 ## 1. Components
 

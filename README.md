@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/diagrams/banner.svg" alt="SignalLab — Digital signal processing workbench" width="960"></p>
+<p align="center"><img src="docs/assets/diagrams/banner.svg" alt="SignalLab — Digital signal processing workbench" width="960"></p>
 
 # SignalLab — Engineering Workbench
 
@@ -8,19 +8,21 @@
 
 [Quick start](#quick-start) · [Instruments](#instruments) · [Architecture](#engineering-architecture) · [Verification](#verification) · [Portfolio case study](docs/PORTFOLIO.md)
 
+**Try SignalLab:** [Download the offline workbench](web/portable/SignalLab.html) · [Hosted demo status and deployment plan](docs/DEPLOYMENT.md).
+
 > **V3.1 Professional — design candidate.** Local visual and numerical evidence is documented separately from the historical main-branch CI badge. This is not a published release or a verified live deployment.
 
 ## Product preview
 
-<img src="assets/screenshots/analyzer-dark.png" alt="Actual SignalLab analyzer screenshot, dark theme, synthetic input and filter controls" width="960">
+<img src="docs/assets/screenshots/analyzer-dark.png" alt="Actual SignalLab analyzer screenshot, dark theme, synthetic input and filter controls" width="960">
 
 *Actual Chromium capture of the local design candidate using the self-contained distribution and synthetic input, not a hardware measurement.*
 
 | Overview | Advanced DSP laboratory |
 | --- | --- |
-| <img src="assets/screenshots/dashboard-dark.png" alt="Actual SignalLab overview in dark theme" width="460"> | <img src="assets/screenshots/advanced-dsp.png" alt="Actual advanced DSP laboratory" width="460"> |
+| <img src="docs/assets/screenshots/dashboard-dark.png" alt="Actual SignalLab overview in dark theme" width="460"> | <img src="docs/assets/screenshots/advanced-dsp.png" alt="Actual advanced DSP laboratory" width="460"> |
 
-[Light analyzer](assets/screenshots/analyzer-light.png) · [Mobile overview](assets/screenshots/dashboard-mobile.png) · [Design system and validation](docs/quality/V31_DESIGN.md)
+[Light analyzer](docs/assets/screenshots/analyzer-light.png) · [Mobile overview](docs/assets/screenshots/dashboard-mobile.png) · [Design system and validation](docs/quality/V31_DESIGN.md)
 
 **Try a two-minute experiment:** In the signal analyzer, choose **Filter demo** and compare the input and output traces on the same spectrum. Then open **Filter design** to inspect the Bode response and pole locations for that filter. Export the spectrum as PNG or the signal samples as CSV to preserve the result.
 
@@ -36,9 +38,9 @@
 
 ## Instruments
 
-Nine main-workbench charts include keyboard-operable inline enlargement and local PNG export. Exports preserve the active theme, axes and plotted traces; use CSV for numerical analysis. [Expanded instrument capture](assets/screenshots/instrument-expanded.png) · [Four-frame product demonstration](assets/screenshots/instrument-demo.gif).
+Nine main-workbench charts include keyboard-operable inline enlargement and local PNG export. Exports preserve the active theme, axes and plotted traces; use CSV for numerical analysis. [Expanded instrument capture](docs/assets/screenshots/instrument-expanded.png) · [Four-frame product demonstration](docs/assets/screenshots/instrument-demo.gif).
 
-<img src="assets/screenshots/instrument-demo.gif" alt="Actual browser captures: normal chart, expanded chart, restored chart and light theme" width="800">
+<img src="docs/assets/screenshots/instrument-demo.gif" alt="Actual browser captures: normal chart, expanded chart, restored chart and light theme" width="800">
 
 *Four discrete screenshots of a synthetic filter experiment; the animation demonstrates presentation controls, not live acquisition.*
 
@@ -59,13 +61,13 @@ Four reproducible starting points cover coherent reference analysis, harmonic su
 
 ### Reproduce and compare
 
-<img src="assets/screenshots/experiment-notebook.png" alt="Experiment notebook with configuration import and export and reference RMS comparison controls" width="960">
+<img src="docs/assets/screenshots/experiment-notebook.png" alt="Experiment notebook with configuration import and export and reference RMS comparison controls" width="960">
 
 Save versioned JSON settings, load validated configurations locally, and capture a measured reference. Output RMS differences are displayed only for identical synthetic source settings; changing a draft clears current results. References are session-only; settings files do not contain measurement data. [Experiment management verification](docs/quality/V31_DESIGN.md#experiment-management--revision-6).
 
 ## Engineering Academy
 
-<img src="assets/screenshots/academy-dark.png" alt="Actual Engineering Academy catalog, prediction, numerical results and report controls" width="960">
+<img src="docs/assets/screenshots/academy-dark.png" alt="Actual Engineering Academy catalog, prediction, numerical results and report controls" width="960">
 
 Six fixed experiments separate theoretical predictions from numerical measurements. Each experiment retains its draft and observations during the current tab session; mastery is saved locally where browser storage is available. Export Markdown reports to preserve your work. [Academy verification](docs/quality/V31_DESIGN.md#engineering-academy--revision-4).
 
@@ -89,24 +91,25 @@ For full browser validation, install the development-only Playwright dependency 
 
 ## Engineering architecture
 
-<img src="assets/diagrams/architecture-v31.svg" alt="Architecture of main workbench, isolated advanced lab, packaging and verification" width="960">
+<img src="docs/assets/diagrams/architecture-v31.svg" alt="Architecture of main workbench, isolated advanced lab, packaging and verification" width="960">
 
 Independent numerical modules are reusable in Node; the UI coordinates state, input and visible plots. The advanced sandbox adds specialized spectral, filter, measurement and adaptive modules. The V3.1 diagram distinguishes the two runtime paths; see the [V3 architecture and capabilities](docs/SIGNALLAB_V3.md) for the advanced lab.
 
 ```text
 SignalLab/
-├── assets/            Brand, technical diagrams and real product screenshots
-├── docs/              Engineering theory, API contracts, design and verification
-├── labs/v3/           Advanced DSP laboratory, reference fixtures and tests
+├── docs/              Engineering documentation, diagrams and product screenshots
+├── labs/v3/           Advanced DSP lab, fixtures, tests and maintenance tools
 ├── scripts/           Deterministic packaging
 ├── src/               Numerical core, UI, styles and academy
 ├── tests/             Regression, browser and performance checks
 └── web/               Modular entry point and self-contained HTML
 ```
 
+Documentation media lives together under [docs/assets/](docs/assets/). The V3.0 baseline-rehearsal utilities are separate from current build and verification entry points: see the [repository guide](docs/CONTRIBUTING.md#repository-layout).
+
 ## Mathematical foundation
 
-<img src="assets/diagrams/butterworth-reference.svg" alt="Calculated digital Butterworth low-pass curves, orders one, two, four and eight" width="960">
+<img src="docs/assets/diagrams/butterworth-reference.svg" alt="Calculated digital Butterworth low-pass curves, orders one, two, four and eight" width="960">
 
 *Analytic reference, not hardware measurement: 4096 Hz sampling, 300 Hz cutoff.*
 
