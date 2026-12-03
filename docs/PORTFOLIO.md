@@ -8,6 +8,21 @@ Signal-processing exercises often separate mathematical derivation from interact
 
 <img src="assets/screenshots/analyzer-dark.png" alt="Actual analyzer interface with synthetic signal and filter controls" width="960">
 
+## Measured example — low-pass filter
+
+The analyzer’s **Filter demo** combines a 125 Hz signal with a 1,000 Hz interferer and reproducible noise. It samples at 4,000 Hz for 1,024 samples and applies a second-order digital Butterworth low-pass with a 250 Hz cutoff: between the signal and interferer. The amplitudes below are Hann-windowed FFT peaks at the two exact bins (32 and 256), not broadband RMS.
+
+<img src="assets/diagrams/filter-demo-evidence.svg" alt="Input and filtered peak amplitudes: 125 Hz changes slightly, while 1,000 Hz drops from 0.800 to 0.032" width="720">
+
+| Tone | Input peak | Filtered peak | Measured change | Predicted steady-state gain |
+| --- | ---: | ---: | ---: | ---: |
+| 125 Hz | 0.999 | 0.970 | −0.25 dB | −0.25 dB |
+| 1,000 Hz | 0.800 | 0.032 | −28.06 dB | −28.06 dB |
+
+The higher tone falls to about 4% of its input amplitude while the lower tone retains about 97%. The lower tone is not perfectly flat, and a low-pass will not separate an interferer inside the passband. These are simulated amplitudes from this preset, not measurements from a physical device.
+
+Reproduce from the repository root with `node scripts/filter-demo-evidence.cjs`. The script uses the same synthesis, filter design and spectrum code as the analyzer. The predicted column evaluates the filter coefficients directly. To regenerate the checked-in chart, append `--write-chart`.
+
 ## Engineering contributions
 
 | Problem | Implementation and trade-off |
@@ -27,15 +42,14 @@ Independent numerical modules, UI state controllers and deterministic packaging 
 
 ## Evidence and limitations
 
-- V3.0 historical main CI: [run 46646885500](https://github.com/DanoV1m/SignalLab/actions/runs/46646885500).
-- V3.1 engineering RC1 before redesign: owner-supplied Windows acceptance reported 803 checks and 34 gates passed.
-- Professional Rev 6: 700 focused local checks passed (plus six separate runner-parser checks). Full hosted and cross-engine acceptance for the redesigned product is pending.
-- Rev 7: 712 focused local checks passed, including 12 acceptance-contract tests. The full acceptance target is 1,711 counted checks, not an achieved total.
+- [Current public demo](https://danov1m.github.io/SignalLab/) is a static V3.1 preview, not a tagged release.
+- [V3.1 review-branch CI](https://github.com/DanoV1m/SignalLab/actions/runs/47121551564) passed build and browser tests in Chromium, Firefox and WebKit on `ba58c3c`.
+- [Historical V3.0 main CI](https://github.com/DanoV1m/SignalLab/actions/runs/46646885500) is separate evidence, not proof of V3.1.
 
-The project has not undergone formal security or WCAG certification, physical microphone verification or calibrated hardware testing. The professional candidate is not published; no verified live-demo URL exists. No license is implied.
+The project has not undergone formal security or accessibility certification, physical microphone verification or calibrated hardware testing. No license is implied.
 
 ## Explore
 
-[Repository](https://github.com/DanoV1m/SignalLab) · [Self-contained HTML](../web/portable/SignalLab.html) · [Advanced preview](../labs/v3/web/SignalLab-V3-Preview.html) · [Release checklist](RELEASE.md)
+[Live demo](https://danov1m.github.io/SignalLab/) · [Repository](https://github.com/DanoV1m/SignalLab) · [Self-contained HTML](../web/portable/SignalLab.html) · [Advanced preview](../labs/v3/web/SignalLab-V3-Preview.html) · [Release checklist](RELEASE.md)
 
 This case study is prepared for portfolio review; no external portfolio or deployment is modified.

@@ -32,11 +32,11 @@ All expected jobs (numerical verification, Chromium, Firefox and WebKit) must su
 
 | Gate family | Browser coverage | Expected checks |
 | --- | --- | ---: |
-| Numerical and structural regression | Node.js | 478 |
+| Numerical and structural regression | Node.js | 479 |
 | Launcher and acceptance contract | Python | 21 |
 | Responsive UI, instruments, academy, advanced DSP and experiment management | 3 engines × 2 distributions | 897 |
 | Chart accessibility, preview and integrated smoke | 3 engines | 339 |
 | Legacy hosted and native audio | Chromium only | 35 |
-| **Total planned** | **47 gates including build and generation** | **1,770** |
+| **Total planned** | **47 gates including build and generation** | **1,771** |
 
 The academy hosted run includes an additional storage reload check. See the [release checklist](../RELEASE.md) for the complete local runner. Physical microphone, formal accessibility and security audits, and external deployment are outside this acceptance claim.

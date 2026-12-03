@@ -13,7 +13,7 @@ def manifest():
 
 def plan(npm):
     yield ('generated',['node','labs/v3/scripts/verify-generated.cjs','.'],None,'none',0)
-    yield ('node',[npm,'test'],None,'node',478)
+    yield ('node',[npm,'test'],None,'node',479)
     yield ('build',[npm,'run','build'],None,'none',0)
     yield ('launcher',[sys.executable,E2E+'test_engine.py'],None,'unittest',7)
     yield ('acceptance-contract',[sys.executable,'scripts/test_accept_professional.py'],None,'unittest',14)
@@ -34,7 +34,7 @@ def count(log,kind,expected):
     if kind=='node':
         get=lambda key:[int(n) for n in re.findall(r'^# '+key+r' (\d+)\s*$',log,re.M)]
         tests,passed=get('tests'),get('pass')
-        if tests!=[111,367] or passed!=tests or any(get('fail')+get('cancelled')+get('skipped')+get('todo')) or any(len(get(k))!=2 for k in ('fail','cancelled','skipped','todo')):raise ValueError('Unexpected TAP results')
+        if tests!=[112,367] or passed!=tests or any(get('fail')+get('cancelled')+get('skipped')+get('todo')) or any(len(get(k))!=2 for k in ('fail','cancelled','skipped','todo')):raise ValueError('Unexpected TAP results')
         actual=sum(passed)
     elif kind=='unittest':
         m=re.search(r'^Ran (\d+) tests?\b',log,re.M)
@@ -72,7 +72,7 @@ def main():
     if not args.report:p.error('--report is required')
     report=args.report.resolve()
     if report==ROOT or ROOT in report.parents or report.exists():p.error('Choose a new report directory outside source')
-    report.mkdir(parents=True);before=manifest();state={'status':'INCOMPLETE','expected_checks':total,'passed_checks':0,'gates':[],'source_sha256':before,'runner_version':5,'remote_ci':'NOT_RUN','deployment_safety':'NOT_VERIFIED','physical_microphone':'NOT_VERIFIED'}
+    report.mkdir(parents=True);before=manifest();state={'status':'INCOMPLETE','expected_checks':total,'passed_checks':0,'gates':[],'source_sha256':before,'runner_version':6,'remote_ci':'NOT_RUN','deployment_safety':'NOT_VERIFIED','physical_microphone':'NOT_VERIFIED'}
     def save(): (report/'acceptance.json').write_text(json.dumps(state,indent=2)+'\n',encoding='utf-8')
     save()
     env=os.environ.copy()

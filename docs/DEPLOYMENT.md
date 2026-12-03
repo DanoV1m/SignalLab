@@ -1,8 +1,6 @@
 # Hosted demo
 
-**Status: not published or verified.** The proposed GitHub Pages project URL is
-`https://danov1m.github.io/SignalLab/`. Use the [offline HTML](../web/portable/SignalLab.html)
-or [local quick start](../README.md#quick-start) in the meantime.
+**Live preview:** [SignalLab on GitHub Pages](https://danov1m.github.io/SignalLab/). The repository’s About link points to the same site. Pages serves the approved static build from `gh-pages`; a review-branch push or PR does not update it. The preview is not a tagged release. See the [local quick start](../README.md#quick-start) for offline or development use.
 
 ## Prepare a deployment artifact locally
 
@@ -17,7 +15,7 @@ The publish artifact is only `index.html` and `.nojekyll`; the current standalon
 embeds the styles, scripts and advanced lab. Preview it under the project subpath
 with local HTTP before publishing, and verify both the main workbench and the embedded lab.
 
-## Publish only after explicit approval
+## Update hosting only after explicit approval
 
 Use a dedicated `gh-pages` branch containing only those two files. In **Settings → Pages**,
 select **Deploy from a branch**, `gh-pages`, and `/ (root)`. Do not publish the source

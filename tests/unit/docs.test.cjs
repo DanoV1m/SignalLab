@@ -33,3 +33,26 @@ test('relative documentation links and image paths resolve',()=>{
  }
  assert.deepEqual(broken,[]);
 });
+
+test('the portfolio filter example matches the measured preset and published chart', () => {
+ const {measureFilterDemo, renderChart} = require('../../scripts/filter-demo-evidence.cjs');
+ const rows = measureFilterDemo();
+ const [low, high] = rows;
+ assert.deepEqual(rows.map(row => row.hz), [125, 1000]);
+ assert.ok(low.changeDb > -0.3 && low.changeDb < -0.2);
+ assert.ok(high.changeDb > -28.2 && high.changeDb < -28);
+ for (const row of rows) {
+  const warpedRatio = Math.tan(Math.PI * row.hz / 4000) / Math.tan(Math.PI * 250 / 4000);
+  const butterworthDb = -10 * Math.log10(1 + warpedRatio ** 4);
+  assert.ok(Math.abs(row.expectedDb - butterworthDb) < 1e-10);
+  assert.ok(Math.abs(row.changeDb - butterworthDb) < 0.02);
+ }
+ const chart = fs.readFileSync(path.join(root, 'docs/assets/diagrams/filter-demo-evidence.svg'), 'utf8');
+ assert.equal(chart.replace(/\r\n/g, '\n'), renderChart(rows));
+ const portfolio = fs.readFileSync(path.join(root, 'docs/PORTFOLIO.md'), 'utf8');
+ for (const {hz, input, filtered, changeDb, expectedDb} of rows) {
+  const db = value => value.toFixed(2).replace('-', '−') + ' dB';
+  const row = `| ${hz.toLocaleString('en-US')} Hz | ${input.toFixed(3)} | ${filtered.toFixed(3)} | ${db(changeDb)} | ${db(expectedDb)} |`;
+  assert.ok(portfolio.includes(row), 'Case study must contain: ' + row);
+ }
+});

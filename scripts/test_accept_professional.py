@@ -10,7 +10,7 @@ spec.loader.exec_module(A)
 class AcceptanceContract(unittest.TestCase):
     def setUp(self): self.gates = list(A.plan('npm'))
     def test_gate_count(self): self.assertEqual(len(self.gates), 47)
-    def test_expected_count(self): self.assertEqual(sum(g[4] for g in self.gates), 1770)
+    def test_expected_count(self): self.assertEqual(sum(g[4] for g in self.gates), 1771)
     def test_unique_gate_names(self): self.assertEqual(len({g[0] for g in self.gates}),len(self.gates))
     def test_academy_modular_reload_count(self):
         for e in A.ENGINES:

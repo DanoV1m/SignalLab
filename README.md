@@ -2,7 +2,7 @@
 
 Generate a signal, see its frequency spectrum, and test how a digital filter changes it. SignalLab is an electrical engineering portfolio project that connects DSP theory with repeatable, visual experiments.
 
-**[▶ Open the live demo](https://danov1m.github.io/SignalLab/)** · [Download the offline HTML](web/portable/SignalLab.html) · [Portfolio case study](docs/PORTFOLIO.md)
+**[▶ Open the live demo](https://danov1m.github.io/SignalLab/)** · [Offline setup](#quick-start) · [Portfolio case study](docs/PORTFOLIO.md)
 
 The workbench runs entirely in your browser. You do not need an account, a backend or a runtime install. The sample experiment below uses a synthetic signal, so you can try it without a microphone or any files.
 
@@ -11,6 +11,8 @@ The workbench runs entirely in your browser. You do not need an account, a backe
 1. Open the demo and select **Signal analyzer**.
 2. In the signal controls, select **Filter demo**. On a small screen, open **Show signal controls** if needed.
 3. Compare the **Input** and **Filtered** traces in the spectrum. The **1,000 Hz** peak should be much smaller after filtering, while the **125 Hz** peak should remain visible. Open **Filter design** to see why.
+
+In this software-only run, the filter changed the **1,000 Hz** peak by **−28.06 dB** and the **125 Hz** peak by **−0.25 dB**. [See the measured results, graph and reproduction command](docs/PORTFOLIO.md#measured-example--low-pass-filter).
 
 [Instruments](#instruments) · [Repository map](#repository-map) · [Verification](#verification) · [Local setup](#quick-start)
 
@@ -76,11 +78,10 @@ Six fixed experiments separate theoretical predictions from numerical measuremen
 ```sh
 git clone https://github.com/DanoV1m/SignalLab.git
 cd SignalLab
-git switch upgrade/signallab-v3.1
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/web/. For offline use, download and open [the self-contained HTML](web/portable/SignalLab.html). The [advanced DSP preview](labs/v3/web/SignalLab-V3-Preview.html) also works locally. Microphone access requires a supported browser and a secure origin such as localhost or HTTPS.
+The clone uses the default branch. To preview a different branch locally, first switch to that branch from the repository folder. Open [the workbench on localhost](http://localhost:8000/web/). For offline use without a local server, open [the standalone file on GitHub](web/portable/SignalLab.html), use **Download raw file**, and open the downloaded HTML in your browser. The [advanced DSP preview](labs/v3/web/SignalLab-V3-Preview.html) also works locally. Microphone access requires a supported browser and a secure origin such as localhost or HTTPS.
 
 ```sh
 npm test          # Node 22+: numerical and structural regression
@@ -129,9 +130,10 @@ You only need the live demo to use SignalLab. If you’re exploring the code, st
 
 | Evidence | What it verifies |
 | --- | --- |
+| [GitHub Actions: V3.1 README review](https://github.com/DanoV1m/SignalLab/actions/runs/47121551564) | Build and browser CI passed on commit `ba58c3c` |
 | [GitHub Actions: V3.1 layout review](https://github.com/DanoV1m/SignalLab/actions/runs/47119304238) | Passed on commit `0bafe74` after the folder reorganization |
 | [GitHub Actions: V3.1 reviewed application](https://github.com/DanoV1m/SignalLab/actions/runs/47115443492) | Passed on commit `fdaf700` before the folder reorganization |
-| Local V3.1 acceptance | 1,770 checks across 47 gates on Linux with Chromium, Firefox and WebKit; the two targeted Windows WebKit design suites also passed 102 checks |
+| Historical local V3.1 application acceptance | 1,770 checks across 47 gates on Linux with Chromium, Firefox and WebKit; the two targeted Windows WebKit design suites also passed 102 checks |
 | [GitHub Actions: V3.0 main baseline](https://github.com/DanoV1m/SignalLab/actions/runs/46646885500) | Historical baseline, not evidence for V3.1 |
 
 These results cover software and synthetic signals, not a calibrated instrument or a physical microphone test. See the [verification report](docs/VERIFICATION.md), [V3 acceptance history](docs/quality/V3_ACCEPTANCE.md) and [V3.1 candidate notes](docs/quality/V31_CANDIDATE.md).

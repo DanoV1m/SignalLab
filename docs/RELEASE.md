@@ -11,7 +11,8 @@
 - [x] Owner-approved merge of PR #2 as 09d5b39.
 - [ ] Verify documentation organization revision and merge with owner approval.
 - [ ] Decide license with owner.
-- [ ] Obtain approval before activating public hosting. Suggested Pages source: GitHub Actions publishing the generated dist/ directory. All tracked HTML lives in web/; the build creates dist/index.html at the site root. No deploy workflow is enabled. Verify live URL and HTTPS microphone permissions; integrate into portfolio with separate approval.
+- [x] Owner-approved static preview is live from the separate `gh-pages` branch; see [hosting details](DEPLOYMENT.md). The test workflow does not deploy.
+- [ ] Verify physical microphone over HTTPS and obtain approval before any new publication or external portfolio update.
 - [ ] Physical microphone, cross-browser and prolonged UI validation.
 
 CI builds a static artifact and screenshots, not a deployment.
@@ -22,7 +23,7 @@ The engineering RC1 passed the owner-supplied Windows acceptance before the rede
 
 - [x] Preserve the approved base and engineering RC1 evidence.
 - [x] Prepare professional design, experiment management and portfolio documentation.
-- [ ] Run 47 local gates (1,770 expected checks) for this exact source.
+- [ ] Run 47 local gates (1,771 expected checks, including the portfolio example) for this exact source.
 - [ ] Review the full acceptance JSON and logs, including source hashes and all browser counts.
 - [ ] Verify external hosting safety (Pages, Netlify, Vercel or other linked services) before any remote write. A test-only workflow alone does not prove external deployment safety.
 - [ ] With owner authorization, stage only the reviewed changes on `upgrade/signallab-v3.1`; review the exact diff and commit.
