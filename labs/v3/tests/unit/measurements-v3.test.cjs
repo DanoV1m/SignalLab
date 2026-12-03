@@ -17,3 +17,16 @@ test('DC excluded from analysis',()=>near(M.coherentQuality(tone(k).map(v=>v+5),
 test('reject unresolved fundamental',()=>assert.throws(()=>M.coherentQuality(Array(n).fill(2),fs,k)));
 test('reject harmonics at Nyquist',()=>assert.throws(()=>M.coherentQuality(tone(128),fs,128,4)));
 test('reject nonfinite sample',()=>assert.throws(()=>M.coherentQuality([NaN,...tone(k)],fs,k)));
+test('FIR response uses normalized frequency before angular scaling',()=>{
+ const fs=Number.MAX_VALUE,response=M.firResponse([1,1],fs,fs/4);
+ near(response.re,1);near(response.im,-1);near(response.magnitude,Math.SQRT2);
+});
+test('batch FIR rejects unrepresentable output instead of returning Infinity',()=>{
+ assert.throws(()=>M.firApply([1e308,1e308],[1,1]),/Nonfinite FIR output/);
+ assert.throws(()=>M.firResponse([1e308,1e308],4096,0),/Nonfinite FIR response/);
+});
+test('coherent analysis avoids frequency overflow and rejects unrepresentable power',()=>{
+ const fs=Number.MAX_VALUE;
+ assert.equal(M.coherentQuality(tone(k),fs,k).fundamentalHz,fs*(k/n));
+ assert.throws(()=>M.coherentQuality(tone(k,1e308),4096,k),/Unrepresentable coherent signal power/);
+});

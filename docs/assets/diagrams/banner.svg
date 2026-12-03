@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+ <title id="title">SignalLab — Digital signal processing workbench</title><desc id="desc">Brand banner with an illustrative waveform, not a measured signal.</desc>
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1422"/><stop offset="1" stop-color="#12343e"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#365469" stroke-opacity=".38"/></pattern><clipPath id="clip"><rect x="0" y="0" width="960" height="280" rx="18"/></clipPath></defs>
+ <g clip-path="url(#clip)"><rect width="960" height="280" fill="url(#bg)"/><rect x="530" width="430" height="280" fill="url(#grid)"/>
+ <path d="M530 140H960" stroke="#668397" stroke-dasharray="5 7" opacity=".7"/>
+ <path d="M530 140 C550 140 555 92 578 92 S608 190 631 190 S658 62 685 62 S716 214 743 214 S777 88 804 88 S836 180 861 180 S890 120 916 120 S941 140 960 140" fill="none" stroke="#54e3d0" stroke-width="3"/>
+ <path d="M530 140 C560 140 570 120 595 120 S635 160 661 160 S700 102 728 102 S767 176 795 176 S832 120 858 120 S902 145 930 145 S950 140 960 140" fill="none" stroke="#8fb9ff" stroke-width="2" stroke-dasharray="8 5"/>
+ <rect x="42" y="38" width="58" height="58" rx="14" fill="#16343e" stroke="#54e3d0"/><path d="M50 68h10l8-19 11 36 8-17h6" fill="none" stroke="#54e3d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="116" y="62" fill="#54e3d0" font-family="monospace" font-size="12" letter-spacing="2">ENGINEERING WORKBENCH</text>
+ <text x="116" y="94" fill="#edf4fc" font-family="system-ui, sans-serif" font-size="38" font-weight="700">Signal<tspan fill="#54e3d0">Lab</tspan></text>
+ <text x="42" y="149" fill="#edf4fc" font-family="system-ui, sans-serif" font-size="21" font-weight="600">Digital signal processing laboratory</text>
+ <text x="42" y="181" fill="#b5c5d8" font-family="system-ui, sans-serif" font-size="15">Synthesize · Analyze · Design · Validate</text>
+ <path d="M42 215H485" stroke="#365469"/><text x="42" y="244" fill="#b5c5d8" font-family="monospace" font-size="12" letter-spacing="1">LOCAL COMPUTATION  /  REPRODUCIBLE EXPERIMENTS</text>
+ <text x="921" y="250" fill="#54e3d0" font-family="monospace" font-size="13" text-anchor="end">DSP / 03.1</text></g>
+</svg>

@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
-const P=require('../../scripts/prepare-candidate.cjs'),O=require('../../scripts/prepare-overlay.cjs'),G=require('../../scripts/verify-generated.cjs');const workflow=fs.readFileSync(path.join(__dirname,'../fixtures/baseline-workflow.yml'),'utf8');
+const P=require('../../scripts/legacy/prepare-candidate.cjs'),O=require('../../scripts/legacy/prepare-overlay.cjs'),G=require('../../scripts/verify-generated.cjs');const workflow=fs.readFileSync(path.join(__dirname,'../fixtures/baseline-workflow.yml'),'utf8');
 test('reviewed workflow fixture matches real GitHub blob',()=>a.equal(O.gitBlob(Buffer.from(workflow)),P.workflowHash));
 test('candidate workflow preserves original and adds test-only steps',()=>{const w=P.updateWorkflow(workflow);a.equal(w.replace(/      - name: Test V3 preview distributions\n        run: python labs\/v3\/tests\/e2e\/preview_smoke.py\n      - name: Test V3 integrated distributions\n        run: python labs\/v3\/tests\/e2e\/integrated_smoke.py \.\n/,''),workflow);a.match(w,/contents: read/);a.doesNotMatch(w,/deploy-pages|netlify|vercel|git push/i);});
 test('workflow changes are rejected',()=>a.throws(()=>P.updateWorkflow(workflow+'\n'),/Unreviewed/));

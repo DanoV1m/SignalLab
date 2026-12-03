@@ -5,29 +5,65 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, node24
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, node24
         with:
           node-version: '22'
+          package-manager-cache: false
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, node24
         with:
           name: signallab-static-site
           path: dist/index.html
   browser:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, node24
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, node24
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, node24
         with:
           python-version: '3.12'
-      - run: python -m pip install playwright==1.51.0
+      - run: python -m pip install -r requirements-browser.txt
       - run: python -m playwright install --with-deps chromium
+      - name: Test acceptance contract
+        run: python scripts/test_accept_professional.py
+      - name: Test browser launcher
+        run: python labs/v3/tests/e2e/test_engine.py
+      - name: Test professional design and responsive navigation
+        run: |
+          python labs/v3/tests/e2e/design_smoke.py
+          python labs/v3/tests/e2e/design_smoke.py --modular
+      - name: Test scientific instrument controls and PNG export
+        run: |
+          python labs/v3/tests/e2e/instrument_smoke.py
+          python labs/v3/tests/e2e/instrument_smoke.py --modular
+      - name: Test engineering academy notebook and reports
+        run: |
+          python labs/v3/tests/e2e/academy_smoke.py
+          python labs/v3/tests/e2e/academy_smoke.py --modular
+      - name: Test advanced DSP presets and draft measurements
+        run: |
+          python labs/v3/tests/e2e/advanced_design_smoke.py
+          python labs/v3/tests/e2e/advanced_design_smoke.py --modular
+      - name: Test experiment configuration and comparison
+        run: |
+          python labs/v3/tests/e2e/experiment_smoke.py
+          python labs/v3/tests/e2e/experiment_smoke.py --modular
+      - name: Test chart accessibility fixture
+        run: python labs/v3/tests/e2e/test_chart_accessibility_fixture.py
+      - name: Test native audio fixture
+        run: python labs/v3/tests/e2e/test_native_audio_fixture.py
       - name: Test portable distribution
         run: python tests/e2e/browser_smoke.py --hosted
       - name: Test modular site
@@ -36,9 +72,58 @@ jobs:
         run: python labs/v3/tests/e2e/preview_smoke.py
       - name: Test V3 integrated distributions
         run: python labs/v3/tests/e2e/integrated_smoke.py .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, node24
         if: always()
         with:
           name: browser-screenshots
           path: dist/*.png
           if-no-files-found: warn
+  browser-cross:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    env:
+      SIGNALLAB_BROWSER: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, node24
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, node24
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, node24
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-browser.txt
+      - run: python -m playwright install --with-deps "$SIGNALLAB_BROWSER"
+      - run: npm run build
+      - name: Test professional design and responsive navigation
+        run: |
+          python labs/v3/tests/e2e/design_smoke.py
+          python labs/v3/tests/e2e/design_smoke.py --modular
+      - name: Test scientific instrument controls and PNG export
+        run: |
+          python labs/v3/tests/e2e/instrument_smoke.py
+          python labs/v3/tests/e2e/instrument_smoke.py --modular
+      - name: Test engineering academy notebook and reports
+        run: |
+          python labs/v3/tests/e2e/academy_smoke.py
+          python labs/v3/tests/e2e/academy_smoke.py --modular
+      - name: Test advanced DSP presets and draft measurements
+        run: |
+          python labs/v3/tests/e2e/advanced_design_smoke.py
+          python labs/v3/tests/e2e/advanced_design_smoke.py --modular
+      - name: Test experiment configuration and comparison
+        run: |
+          python labs/v3/tests/e2e/experiment_smoke.py
+          python labs/v3/tests/e2e/experiment_smoke.py --modular
+      - name: Test chart accessibility fixture
+        run: python labs/v3/tests/e2e/test_chart_accessibility_fixture.py
+      - name: Test V3 preview distributions
+        run: python labs/v3/tests/e2e/preview_smoke.py
+      - name: Test V3 integrated distributions
+        run: python labs/v3/tests/e2e/integrated_smoke.py .

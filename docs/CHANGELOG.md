@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — V3.1 Professional candidate (Rev 7)
+
+- Engineering RC1: improved spectral computation, chart descriptions, dominant frequency handling, audio validation and pinned test-only CI.
+- Professional redesign: responsive navigation, themes, nine chart instrument toolbars, academy catalog and notebook, advanced presets, validated experiment configuration import/export and source-matched RMS comparison.
+- Repository showcase: consistent brand, actual screenshots, architecture diagram and updated engineering case study.
+- Acceptance: correct hosted academy counts, validate engine identity and add 12 runner-contract tests. Full redesigned cross-engine run and remote CI remain pending. No release or deployment.
+
 ## Documentation organization
 - Consolidated supplementary Markdown in `docs/`; kept the root README for GitHub presentation.
 - Updated relative links and added two automated documentation checks. No runtime or deployment changes.

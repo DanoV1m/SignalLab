@@ -20,6 +20,7 @@ if args.hosted:
  threading.Thread(target=server.serve_forever,daemon=True).start()
  url=f"http://127.0.0.1:{server.server_port}/" + ("web/" if args.modular else "")
 with sync_playwright() as p:
+ print('Browser engine: chromium',flush=True)
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox','--disable-dev-shm-usage','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
  c=b.new_context(viewport={'width':1440,'height':1000},accept_downloads=True,permissions=['microphone']); page=c.new_page(); errors=[]; page.on('pageerror',lambda e:errors.append(str(e)))
  if args.hosted: page.goto(url,wait_until="load")

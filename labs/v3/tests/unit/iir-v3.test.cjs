@@ -8,3 +8,9 @@ test('unstable and marginal poles rejected by apply',()=>{for(const a of [[1,-1]
 test('bad parameters rejected',()=>{for(const p of [{fs:0},{fc:0},{fc:24000},{mode:'unknown'},{q:0},{q:101},{gainDb:30}])assert.throws(()=>I.biquad({fs:48000,fc:3000,...p}));for(const order of [0,17,1.5])assert.throws(()=>I.butterworth({fs:48000,fc:3000,order}));});
 test('finite impulse stress on supported edge ratios',()=>{for(const fc of [4.8,23995.2])for(const mode of ['low','high']){const s=I.butterworth({fs:48000,fc,mode,order:16});const x=new Float64Array(8192);x[0]=1;const y=I.apply(x,s);assert.ok(y.every(Number.isFinite));assert.ok(Math.max(...Array.from(y,Math.abs))<=1.001);}});
 test('filter does not mutate input; zero input and invalid samples',()=>{const x=[1,2,3],s=I.butterworth({fs:8000,fc:500});I.apply(x,s);assert.deepEqual(x,[1,2,3]);assert.ok(I.apply([0,0],s).every(v=>v===0));assert.throws(()=>I.apply([NaN],s));});
+test('biquad and odd Butterworth are invariant at the same extreme finite sample-rate ratio',()=>{
+ const fs=Number.MAX_VALUE;
+ for(const [designer,options] of [[I.biquad,{mode:'low'}],[I.butterworth,{mode:'high',order:5}]]){
+  assert.deepEqual(designer({fs,fc:fs/4,...options}),designer({fs:8192,fc:2048,...options}));
+ }
+});

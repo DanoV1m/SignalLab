@@ -3,10 +3,10 @@ from pathlib import Path
 import sys, os, json, threading, functools
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
+from engine import launch_browser
 repo=Path(sys.argv[1]).resolve()
 with sync_playwright() as p:
-    executable=os.getenv('CHROMIUM_PATH') or os.getenv('CHROMIUM')
-    browser=p.chromium.launch(**({'executable_path':executable} if executable else {}))
+    browser=launch_browser(p)
     for mode,directory,suffix in [('modular',repo,'web/index.html'),('standalone',repo/'dist','index.html')]:
         server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(SimpleHTTPRequestHandler,directory=str(directory)))
         threading.Thread(target=server.serve_forever,daemon=True).start()

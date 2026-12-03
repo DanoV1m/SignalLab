@@ -11,6 +11,29 @@ function filter(x,fs,mode,fc,fc2){if(mode==='low')return low(x,fs,fc);if(mode===
 function rms(x){return Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length);}
 function alias(f,fs){return Math.abs(((f+fs/2)%fs+fs)%fs-fs/2);}
 function peak(s){return s.slice(1).reduce((p,v)=>v.a>p.a?v:p,{f:0,a:0});}
+// Dominant sampled component: compare the DC mean with peaks of the demeaned record.
+// A Hann window spreads DC into bin 1, so searching the displayed spectrum alone is misleading.
+// This is a bin estimate, not a calibrated frequency/noise detector; peak() retains its AC-only API.
+function dominant(x,fs,window='hann'){
+ const n=x?.length;
+ if(!Number.isSafeInteger(n)||n<2||n>2**20||(n&(n-1)))throw new RangeError('Sample count must be a power of two from 2 to 1048576');
+ if(!Number.isFinite(fs)||fs<=0||fs/n===0)throw new RangeError('Sample rate must be positive, finite and resolve FFT bins');
+ if(!['rect','hann'].includes(window))throw new RangeError('Window must be rect or hann');
+ let scale=0;for(let i=0;i<n;i++){const v=x[i];if(!Number.isFinite(v))throw new RangeError('Signal samples must be finite');scale=Math.max(scale,Math.abs(v));}
+ if(scale===0)return {kind:'none',f:0,a:0};
+ // Normalization avoids overflow/underflow in the FFT and mean for extreme finite input.
+ const z=Float64Array.from({length:n},(_,i)=>x[i]/scale);let sum=0,c=0;
+ for(const v of z){const y=v-c,t=sum+y;c=(t-sum)-y;sum=t;}
+ const dc=sum/n;for(let i=0;i<n;i++)z[i]-=dc;
+ const bins=spectrum(z,1,window);let k=1;
+ for(let i=2;i<bins.length;i++)if(bins[i].a>bins[k].a)k=i;
+ // At Nyquist a periodic Hann window can give the adjacent bin the same one-sided amplitude.
+ const ny=bins.length-1,tol=32*Number.EPSILON*Math.max(1,bins[k].a,Math.abs(dc));
+ if(window==='hann'&&k===ny-1&&bins[ny].a>=bins[k].a-tol)k=ny;
+ const isDC=Math.abs(dc)>=bins[k].a-tol,amp=(isDC?Math.abs(dc):bins[k].a)*scale;
+ if(!Number.isFinite(amp))throw new RangeError('Dominant amplitude exceeds numeric range');
+ return {kind:isDC?'dc':'ac',f:isDC?0:(k/n)*fs,a:amp};
+}
 // Windowed short-time spectra; time coordinate is the centre of each frame.
 function stft(x,fs,size=256,hop=size/4,window='hann'){
  if(!Number.isInteger(size)||size<2||(size&(size-1))||size>x.length||!Number.isInteger(hop)||hop<1||!Number.isFinite(fs)||fs<=0)throw Error('Invalid STFT parameters');
@@ -18,4 +41,16 @@ function stft(x,fs,size=256,hop=size/4,window='hann'){
 }
 function db(a,ref=1,floor=-80){return Math.max(floor,20*Math.log10(Math.max(a,Number.MIN_VALUE)/ref));}
 function metrics(x){let min=Infinity,max=-Infinity,sum=0;for(const v of x){min=Math.min(min,v);max=Math.max(max,v);sum+=v;}return {min,max,mean:sum/x.length,pp:max-min,rms:rms(x)};}
-return {fft,spectrum,wave,generate,filter,rms,alias,peak,stft,db,metrics};});
+// Limit post-decode CPU and memory use; browser decoding itself occurs before this gate.
+function mixDecodedAudio(buf){
+ const {length:n,numberOfChannels:c,sampleRate:fs,duration}=buf||{};
+ if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(c)||c<1||c>8||!Number.isFinite(fs)||fs<3000||fs>384000||!Number.isFinite(duration)||duration<=0||duration>600||n/fs>600||Math.abs(duration-n/fs)>1/fs||n>Math.floor(30000000/c)||typeof buf.getChannelData!=='function')throw new RangeError('Audio limits: 1–8 channels, 3–384 kHz, 10 minutes, 30 million total decoded samples');
+ const samples=new Float32Array(n);
+ for(let ch=0;ch<c;ch++){
+  const a=buf.getChannelData(ch);
+  if(!a||a.length!==n)throw new RangeError('Invalid decoded channel length');
+  for(let i=0;i<n;i++){const v=a[i];if(!Number.isFinite(v)||Math.abs(v)>1e6)throw new RangeError('Invalid decoded audio sample');samples[i]+=v/c;}
+ }
+ return {samples,fs};
+}
+return {fft,spectrum,wave,generate,filter,rms,alias,peak,dominant,stft,db,metrics,mixDecodedAudio};});

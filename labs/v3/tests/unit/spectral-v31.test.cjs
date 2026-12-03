@@ -1,0 +1,21 @@
+'use strict';
+const test=require('node:test'), assert=require('node:assert/strict');
+const S=require('../../src/dsp/spectral-v3.js');
+function dft(x){const n=x.length,re=new Float64Array(n),im=new Float64Array(n);for(let k=0;k<n;k++)for(let i=0;i<n;i++){const p=2*Math.PI*k*i/n;re[k]+=x[i]*Math.cos(p);im[k]-=x[i]*Math.sin(p);}return {re,im};}
+const close=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
+test('rejects PSD overflow from finite samples',()=>assert.throws(()=>S.spectrum([1e200,1e200],2,dft,{window:'rect'}),RangeError));
+test('rejects an unrepresentable frequency grid',()=>assert.throws(()=>S.spectrum([0,0],Number.MIN_VALUE,dft,{window:'rect'}),RangeError));
+test('rejects null FFT output consistently',()=>assert.throws(()=>S.spectrum([0,0],2,()=>null),RangeError));
+test('rejects mismatched indexed and iterable samples',()=>assert.throws(()=>S.spectrum({length:2,0:NaN,1:0,*[Symbol.iterator](){yield 0;yield 0;}},2,dft),RangeError));
+test('accepts large rate without overflow in normalization',()=>{const r=S.spectrum([1,1],1e308,dft,{window:'rect'});close(r.integratedPower,1);assert.ok(Number.isFinite(r.enbwHz));});
+test('representable high-amplitude power remains finite',()=>{const r=S.spectrum([1e150,1e150],2,dft,{window:'rect'});close(r.integratedPower,1e300);});
+test('zero signal has finite zero power',()=>{const r=S.spectrum(new Float64Array(8),48000,dft);assert.equal(r.integratedPower,0);assert.ok(r.bins.every(b=>b.psd===0&&b.amplitude===0));});
+test('windowed Parseval holds for every supported window',()=>{const x=Float64Array.from({length:32},(_,i)=>.3+Math.sin(2*Math.PI*5*i/32));for(const window of ['rect','hann','hamming','blackman']){const w=S.windowWeights(x.length,window);const r=S.spectrum(x,8000,dft,{window,fftSize:64});close(r.integratedPower,x.reduce((s,v,i)=>s+(v*w[i])**2,0)/w.reduce((s,v)=>s+v*v,0));}});
+test('joint analysis matches Welch on the same frames',()=>{const x=Float64Array.from({length:64},(_,i)=>Math.sin(i*.4));const options={size:16,hop:8,fftSize:32};const a=S.jointAnalysis(x,8000,dft,options),b=S.welch(x,8000,dft,options);assert.equal(a.welch.frames,b.frames);a.welch.bins.forEach((v,k)=>close(v.psd,b.bins[k].psd));close(a.welch.integratedPower,b.integratedPower);});
+test('rejects overflow through Welch and STFT',()=>{const x=Array(8).fill(1e200);for(const fn of [S.welch,S.stft,S.jointAnalysis])assert.throws(()=>fn(x,8,dft,{size:4,hop:2,window:'rect'}),RangeError);});
+test('optimized frames equal independent DFT periodograms for all windows and padded grids',()=>{const x=Float64Array.from({length:37},(_,i)=>.2+Math.sin(.47*i));for(const window of ['rect','hann','hamming','blackman']){const options={size:8,hop:3,fftSize:16,window},a=S.jointAnalysis(x,8000,dft,options);assert.equal(a.stft.frames.length,10);assert.deepEqual(a.stft,S.stft(x,8000,dft,options));assert.deepEqual(a.welch,S.welch(x,8000,dft,options));for(const f of a.stft.frames)assert.deepEqual(f.bins,S.spectrum(x.slice(f.startSample,f.startSample+8),8000,dft,{window,fftSize:16}).bins);}});
+test('joint analysis evaluates exactly one FFT per frame',()=>{let calls=0;const x=Array.from({length:32},(_,i)=>Math.cos(i)),r=S.jointAnalysis(x,32,z=>{calls++;return dft(z);},{size:8,hop:2});assert.equal(calls,13);assert.equal(r.welch.frames,calls);});
+test('FFT callback can mutate its own buffer without changing input',()=>{const x=Float64Array.from({length:16},(_,i)=>i),copy=x.slice();S.stft(x,64,z=>{const r=dft(z);z.fill(NaN);return r;},{size:8,hop:4});assert.deepEqual(x,copy);});
+test('subnormal sampling rate rejects overflowing frame timestamps',()=>{assert.throws(()=>S.stft(new Float64Array(8),Number.MIN_VALUE*8,dft,{size:2,hop:1}),/time scale/);});
+test('Welch rejects excessive workload before invoking FFT',()=>{let calls=0;assert.throws(()=>S.welch(new Float64Array(32768),8000,z=>{calls++;return dft(z);},{size:2048,hop:1}),/workload/);assert.equal(calls,0);});
+test('STFT rejects excessive output before invoking FFT',()=>{let calls=0;assert.throws(()=>S.stft(new Float64Array(8192),8000,z=>{calls++;return dft(z);},{size:1024,hop:1}),/output exceeds/);assert.equal(calls,0);});

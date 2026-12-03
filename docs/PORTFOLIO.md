@@ -1,15 +1,55 @@
-# SignalLab — Interactive DSP Engineering Workbench
+# SignalLab — Scientific software case study
 
-**Category:** Electrical engineering · Digital signal processing · Scientific software
+**Electrical engineering · Digital signal processing · Browser-native scientific software**
 
-**Objective:** Translate sampling theory, Fourier analysis and digital filter design into a usable interactive numerical laboratory.
+## Problem and approach
 
-**Implementation:** Dependency-free JavaScript, HTML/CSS and Canvas; independently implemented radix-2 FFT; prewarped Butterworth SOS design; IFFT reconstruction, STFT and linear convolution; six guided experiments with numerical verification and exportable reports.
+Signal-processing exercises often separate mathematical derivation from interactive numerical investigation. SignalLab joins signal synthesis, spectral analysis, filter design and controlled experiments in a local browser workbench. It is educational software, not calibrated instrumentation.
 
-**Engineering highlights:** Shared numerical record across five workspaces, analytic versus numerical comparison, pole-zero stability visualization, local-only audio processing, active-workspace rendering and 40 automated numerical regression tests.
+<img src="assets/screenshots/analyzer-dark.png" alt="Actual analyzer interface with synthetic signal and filter controls" width="960">
 
-**Validation:** Node 22 regression tests and Chromium smoke checks. Results are educational simulations; hardware validation, cross-browser testing and long-duration benchmarking remain open.
+## Measured example — low-pass filter
 
-**Demo:** Use the standalone HTML build. Add a live demo link only after deployment has been verified.
+The analyzer’s **Filter demo** combines a 125 Hz signal with a 1,000 Hz interferer and reproducible noise. It samples at 4,000 Hz for 1,024 samples and applies a second-order digital Butterworth low-pass with a 250 Hz cutoff: between the signal and interferer. The amplitudes below are Hann-windowed FFT peaks at the two exact bins (32 and 256), not broadband RMS.
 
-**Repository:** Add the dedicated repository URL only after it exists. This case study is a draft for review and has not been added to the existing portfolio.
+<img src="assets/diagrams/filter-demo-evidence.svg" alt="Input and filtered peak amplitudes: 125 Hz changes slightly, while 1,000 Hz drops from 0.800 to 0.032" width="720">
+
+| Tone | Input peak | Filtered peak | Measured change | Predicted steady-state gain |
+| --- | ---: | ---: | ---: | ---: |
+| 125 Hz | 0.999 | 0.970 | −0.25 dB | −0.25 dB |
+| 1,000 Hz | 0.800 | 0.032 | −28.06 dB | −28.06 dB |
+
+The higher tone falls to about 4% of its input amplitude while the lower tone retains about 97%. The lower tone is not perfectly flat, and a low-pass will not separate an interferer inside the passband. These are simulated amplitudes from this preset, not measurements from a physical device.
+
+Reproduce from the repository root with `node scripts/filter-demo-evidence.cjs`. The script uses the same synthesis, filter design and spectrum code as the analyzer. The predicted column evaluates the filter coefficients directly. To regenerate the checked-in chart, append `--write-chart`.
+
+## Engineering contributions
+
+| Problem | Implementation and trade-off |
+| --- | --- |
+| Spectral correctness | Radix-2 FFT, coherent gain, DC/AC separation and Nyquist edge cases; finite records remain resolution-limited |
+| Digital filtering | Prewarped bilinear Butterworth sections, FIR/IIR designs, Bode and stability evaluation; not a substitute for hardware characterization |
+| Spectral computation | Shared FFT work for Welch and STFT; bounded workloads, not a hard real-time guarantee |
+| Reproducibility | Versioned, validated JSON configurations and source-matched RMS comparisons; references are session-only |
+| Scientific usability | Keyboard-operable responsive workspaces, distinguishable traces, local PNG/CSV/JSON exports and six guided experiments |
+| Isolation | Client-side audio handling and sandboxed advanced DSP; physical microphone remains unverified |
+
+## Architecture
+
+<img src="assets/diagrams/architecture-v31.svg" alt="Main workbench, isolated advanced DSP and verification paths" width="960">
+
+Independent numerical modules, UI state controllers and deterministic packaging permit testing without external runtime dependencies. See [architecture](architecture/README.md), [mathematical foundation](ENGINEERING.md) and [design validation](quality/V31_DESIGN.md).
+
+## Evidence and limitations
+
+- [Current public demo](https://danov1m.github.io/SignalLab/) is a static V3.1 preview, not a tagged release.
+- [V3.1 review-branch CI](https://github.com/DanoV1m/SignalLab/actions/runs/47121551564) passed build and browser tests in Chromium, Firefox and WebKit on `ba58c3c`.
+- [Historical V3.0 main CI](https://github.com/DanoV1m/SignalLab/actions/runs/46646885500) is separate evidence, not proof of V3.1.
+
+The project has not undergone formal security or accessibility certification, physical microphone verification or calibrated hardware testing. No license is implied.
+
+## Explore
+
+[Live demo](https://danov1m.github.io/SignalLab/) · [Repository](https://github.com/DanoV1m/SignalLab) · [Self-contained HTML](../web/portable/SignalLab.html) · [Advanced preview](../labs/v3/web/SignalLab-V3-Preview.html) · [Release checklist](RELEASE.md)
+
+This case study is prepared for portfolio review; no external portfolio or deployment is modified.
