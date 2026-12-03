@@ -54,7 +54,21 @@ with sync_playwright() as p:
     page.locator('[data-nav=analyze]').click();page.locator('#time').wait_for(state='visible')
     check('analyzer visible',page.locator('#time').is_visible())
     check('instrument keeps current telemetry outside dashboard',page.locator('#workspace > #sessionTelemetry').is_visible())
-    check('plot data alternatives reference existing visible readouts',page.evaluate("['time','spectrum','phase','spectrogram'].every(id=>document.getElementById(id).getAttribute('aria-describedby').split(' ').every(ref=>{const el=document.getElementById(ref);return el&&el.textContent.trim().length>0}))"))
+    plot_refs = {'time': ['timeRead', 'timeHelp'], 'spectrum': ['freqRead', 'spectrumHelp'],
+                 'phase': ['phaseHelp'], 'spectrogram': ['stftInfo']}
+    refs_valid = r'''(plots) => Object.entries(plots).every(([id, refs]) => {
+        const ids = document.getElementById(id)?.getAttribute('aria-describedby')?.trim().split(/\s+/);
+        return ids?.length === refs.length && refs.every(ref =>
+            ids.includes(ref) && document.querySelectorAll('#' + CSS.escape(ref)).length === 1);
+    })'''
+    assert page.evaluate(refs_valid, plot_refs), 'plot aria-describedby must name the expected unique readouts'
+    # Navigation reveals the canvases synchronously but the next animation frame
+    # computes the STFT status. Wait for the readout, not a fixed delay.
+    page.wait_for_function("document.querySelector('#stftInfo')?.textContent.trim().length > 0", timeout=3000)
+    check('plot data alternatives reference existing visible readouts',
+          page.evaluate(refs_valid, plot_refs) and all(
+              page.locator('#' + ref).is_visible() and page.locator('#' + ref).text_content().strip()
+              for refs in plot_refs.values() for ref in refs))
     page.evaluate('''()=>{window.designDashes=[];const old=CanvasRenderingContext2D.prototype.setLineDash;CanvasRenderingContext2D.prototype.setLineDash=function(a){designDashes.push([...a]);return old.call(this,a)};drawAnalysis()}''')
     check('main traces use distinct line styles',page.evaluate('designDashes.some(a=>a.join(",")==="7,4")&&designDashes.some(a=>a.length===0)'))
     page.evaluate('scrollTo(0,0)');shot(page,'analyzer-dark.png')
