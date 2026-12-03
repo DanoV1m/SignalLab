@@ -1,16 +1,18 @@
-<p align="center"><img src="docs/assets/diagrams/banner.svg" alt="SignalLab — Digital signal processing workbench" width="960"></p>
+# SignalLab: Digital Signal Processing Workbench
 
-# SignalLab — Engineering Workbench
+Generate a signal, see its frequency spectrum, and test how a digital filter changes it. SignalLab is an electrical engineering portfolio project that connects DSP theory with repeatable, visual experiments.
 
-**An electrical engineering portfolio project that turns DSP theory into repeatable experiments.** Generate a signal, inspect its spectrum, design a filter and check the result against its theoretical response. SignalLab runs locally in a browser without a backend, account or runtime package installation.
+**[▶ Open the live demo](https://danov1m.github.io/SignalLab/)** · [Download the offline HTML](web/portable/SignalLab.html) · [Portfolio case study](docs/PORTFOLIO.md)
 
-[![Main branch CI — historical baseline](https://github.com/DanoV1m/SignalLab/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/DanoV1m/SignalLab/actions/workflows/test.yml)
+The workbench runs entirely in your browser. You do not need an account, a backend or a runtime install. The sample experiment below uses a synthetic signal, so you can try it without a microphone or any files.
 
-[Quick start](#quick-start) · [Instruments](#instruments) · [Architecture](#engineering-architecture) · [Verification](#verification) · [Portfolio case study](docs/PORTFOLIO.md)
+## Try it in 60 seconds
 
-**Try SignalLab:** [Download the offline workbench](web/portable/SignalLab.html) · [Hosted demo status and deployment plan](docs/DEPLOYMENT.md).
+1. Open the demo and select **Signal analyzer**.
+2. In the signal controls, select **Filter demo**. On a small screen, open **Show signal controls** if needed.
+3. Compare the **Input** and **Filtered** traces in the spectrum. The **1,000 Hz** peak should be much smaller after filtering, while the **125 Hz** peak should remain visible. Open **Filter design** to see why.
 
-> **V3.1 Professional — design candidate.** Local visual and numerical evidence is documented separately from the historical main-branch CI badge. This is not a published release or a verified live deployment.
+[Instruments](#instruments) · [Repository map](#repository-map) · [Verification](#verification) · [Local setup](#quick-start)
 
 ## Product preview
 
@@ -23,8 +25,6 @@
 | <img src="docs/assets/screenshots/dashboard-dark.png" alt="Actual SignalLab overview in dark theme" width="460"> | <img src="docs/assets/screenshots/advanced-dsp.png" alt="Actual advanced DSP laboratory" width="460"> |
 
 [Light analyzer](docs/assets/screenshots/analyzer-light.png) · [Mobile overview](docs/assets/screenshots/dashboard-mobile.png) · [Design system and validation](docs/quality/V31_DESIGN.md)
-
-**Try a two-minute experiment:** In the signal analyzer, choose **Filter demo** and compare the input and output traces on the same spectrum. Then open **Filter design** to inspect the Bode response and pole locations for that filter. Export the spectrum as PNG or the signal samples as CSV to preserve the result.
 
 ## Engineering highlights
 
@@ -76,6 +76,7 @@ Six fixed experiments separate theoretical predictions from numerical measuremen
 ```sh
 git clone https://github.com/DanoV1m/SignalLab.git
 cd SignalLab
+git switch upgrade/signallab-v3.1
 python -m http.server 8000
 ```
 
@@ -87,7 +88,7 @@ npm run build     # deterministic standalone distribution at dist/index.html
 npm run benchmark # repeated numerical workloads
 ```
 
-For full browser validation, install the development-only Playwright dependency and browsers per the [test strategy](docs/quality/TEST_MATRIX.md). Run the [local acceptance procedure](docs/RELEASE.md#professional-candidate--v31). There is no verified public demo URL.
+For full browser validation, install the development-only Playwright dependency and browsers per the [test strategy](docs/quality/TEST_MATRIX.md). Run the [local acceptance procedure](docs/RELEASE.md#professional-candidate--v31).
 
 ## Engineering architecture
 
@@ -95,17 +96,21 @@ For full browser validation, install the development-only Playwright dependency 
 
 Independent numerical modules are reusable in Node; the UI coordinates state, input and visible plots. The advanced sandbox adds specialized spectral, filter, measurement and adaptive modules. The V3.1 diagram distinguishes the two runtime paths; see the [V3 architecture and capabilities](docs/SIGNALLAB_V3.md) for the advanced lab.
 
-```text
-SignalLab/
-├── docs/              Engineering documentation, diagrams and product screenshots
-├── labs/v3/           Advanced DSP lab, fixtures, tests and maintenance tools
-├── scripts/           Deterministic packaging
-├── src/               Numerical core, UI, styles and academy
-├── tests/             Regression, browser and performance checks
-└── web/               Modular entry point and self-contained HTML
-```
+## Repository map
 
-Documentation media lives together under [docs/assets/](docs/assets/). The V3.0 baseline-rehearsal utilities are separate from current build and verification entry points: see the [repository guide](docs/CONTRIBUTING.md#repository-layout).
+You only need the live demo to use SignalLab. If you’re exploring the code, start here:
+
+| Folder | What you’ll find |
+| --- | --- |
+| [`web/`](web/) | Main browser entry point and single-file offline version |
+| [`src/`](src/) | DSP algorithms, interface, styles and guided lessons |
+| [`labs/v3/`](labs/v3/) | Advanced DSP lab, its standalone preview and its tests |
+| [`docs/`](docs/) | Engineering notes, diagrams and product screenshots |
+| [`tests/`](tests/) | Main workbench regression, browser and performance checks |
+| [`scripts/`](scripts/) | Build and local acceptance commands |
+| [`.github/`](.github/) | GitHub’s automated build and test workflow |
+
+[Contributor guide and historical tools](docs/CONTRIBUTING.md#repository-layout)
 
 ## Mathematical foundation
 
@@ -122,18 +127,17 @@ Documentation media lives together under [docs/assets/](docs/assets/). The V3.0 
 
 ## Verification
 
-| Evidence | Scope |
+| Evidence | What it verifies |
 | --- | --- |
-| [V3.0 main CI](https://github.com/DanoV1m/SignalLab/actions/runs/46646885500) | Historical baseline: 357 Node tests, 102 Chromium checks, 2 integrated scenarios |
-| V3.1 RC1, before redesign | Owner-supplied Windows acceptance: 803 checks, 34 gates, 0 failures across Node and three browser engines |
-| V3.1 Professional, Rev 6 | 700 focused local checks and 6 separate acceptance-parser checks; hosted and cross-engine review still pending |
-| V3.1 Professional, Rev 7 | 712 focused local checks (700 product + 12 acceptance-contract); hosted and cross-engine review pending |
-| Rev 7 engineering and UX follow-up | 47 gates, 1,770 expected checks; target, not a completed full run |
+| [GitHub Actions: V3.1 layout review](https://github.com/DanoV1m/SignalLab/actions/runs/47119304238) | Passed on commit `0bafe74` after the folder reorganization |
+| [GitHub Actions: V3.1 reviewed application](https://github.com/DanoV1m/SignalLab/actions/runs/47115443492) | Passed on commit `fdaf700` before the folder reorganization |
+| Local V3.1 acceptance | 1,770 checks across 47 gates on Linux with Chromium, Firefox and WebKit; the two targeted Windows WebKit design suites also passed 102 checks |
+| [GitHub Actions: V3.0 main baseline](https://github.com/DanoV1m/SignalLab/actions/runs/46646885500) | Historical baseline, not evidence for V3.1 |
 
-The earlier RC1 Windows results do not certify the design changes. Re-run the full product checks and exact-candidate remote CI before merge. Historical evidence and limitations: [verification report](docs/VERIFICATION.md), [V3 acceptance](docs/quality/V3_ACCEPTANCE.md), [V3.1 candidate](docs/quality/V31_CANDIDATE.md).
+These results cover software and synthetic signals, not a calibrated instrument or a physical microphone test. See the [verification report](docs/VERIFICATION.md), [V3 acceptance history](docs/quality/V3_ACCEPTANCE.md) and [V3.1 candidate notes](docs/quality/V31_CANDIDATE.md).
 
 ## Project information
 
 [Portfolio case study](docs/PORTFOLIO.md) · [Contributing](docs/CONTRIBUTING.md) · [Security](docs/SECURITY.md) · [Changelog](docs/CHANGELOG.md) · [Release checklist](docs/RELEASE.md)
 
-Educational software, not a calibrated measurement instrument. Physical microphone testing, complete browser parity, formal accessibility and security reviews remain open. No license has been selected. CI does not publish a site; external hosting safety requires separate verification and owner approval.
+Educational software, not a calibrated measurement instrument. Physical microphone testing and formal accessibility and security reviews remain open. No license has been selected. The live demo is a static preview, not a tagged release.
