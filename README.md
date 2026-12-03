@@ -1,59 +1,75 @@
 <p align="center"><img src="assets/diagrams/banner.svg" alt="SignalLab — Digital signal processing workbench" width="960"></p>
 
-# SignalLab | Engineering Virtual Labs 01
+# SignalLab — Engineering Workbench
 
-**A browser-native digital signal processing laboratory for electrical engineering.** Explore the relationship between mathematical theory and numerical behavior: synthesize signals, analyze spectra, design digital filters, reconstruct signals and complete reproducible experiments.
+**An electrical engineering portfolio project that turns DSP theory into repeatable experiments.** Generate a signal, inspect its spectrum, design a filter and check the result against its theoretical response. SignalLab runs locally in a browser without a backend, account or runtime package installation.
 
-[![DSP tests and build](https://github.com/DanoV1m/SignalLab/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/DanoV1m/SignalLab/actions/workflows/test.yml)
+[![Main branch CI — historical baseline](https://github.com/DanoV1m/SignalLab/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/DanoV1m/SignalLab/actions/workflows/test.yml)
 
-[Architecture](docs/architecture/README.md) · [Engineering theory](docs/ENGINEERING.md) · [Experiments](docs/experiments/README.md) · [Verification](docs/VERIFICATION.md) · [Portfolio case study](docs/PORTFOLIO.md)
+[Quick start](#quick-start) · [Instruments](#instruments) · [Architecture](#engineering-architecture) · [Verification](#verification) · [Portfolio case study](docs/PORTFOLIO.md)
 
-## 01 / Project overview
+> **V3.1 Professional — design candidate.** Local visual and numerical evidence is documented separately from the historical main-branch CI badge. This is not a published release or a verified live deployment.
 
-| Instrument | Engineering scope |
+## Product preview
+
+<img src="assets/screenshots/analyzer-dark.png" alt="Actual SignalLab analyzer screenshot, dark theme, synthetic input and filter controls" width="960">
+
+*Actual Chromium capture of the local design candidate using the self-contained distribution and synthetic input, not a hardware measurement.*
+
+| Overview | Advanced DSP laboratory |
 | --- | --- |
-| Overview dashboard | Sample source, dominant FFT bin, RMS and learning progress |
-| Signal analyzer | Waveform synthesis, noise, FFT magnitude/phase, STFT, cursors, aliasing and Gibbs |
-| Filter design | Butterworth low/high pass (orders 1–8), cascaded band pass, Bode and z-plane stability |
+| <img src="assets/screenshots/dashboard-dark.png" alt="Actual SignalLab overview in dark theme" width="460"> | <img src="assets/screenshots/advanced-dsp.png" alt="Actual advanced DSP laboratory" width="460"> |
+
+[Light analyzer](assets/screenshots/analyzer-light.png) · [Mobile overview](assets/screenshots/dashboard-mobile.png) · [Design system and validation](docs/quality/V31_DESIGN.md)
+
+**Try a two-minute experiment:** In the signal analyzer, choose **Filter demo** and compare the input and output traces on the same spectrum. Then open **Filter design** to inspect the Bode response and pole locations for that filter. Export the spectrum as PNG or the signal samples as CSV to preserve the result.
+
+## Engineering highlights
+
+| Design challenge | Engineering response |
+| --- | --- |
+| Correct spectral amplitudes and DC/Nyquist handling | Window-aware normalization and analytical regression fixtures |
+| Stable numerical filters | Cascaded second-order sections, pole checks and analytic response evaluation |
+| Repeatable experiments | Strict versioned settings, source-matched comparisons and stale-result invalidation |
+| Scientific usability | Responsive workspace, labeled graph controls, PNG/CSV/JSON export and guided lab reports |
+| Reproducible packaging | Modular source, deterministic standalone build, exact-count acceptance and cross-engine CI gates |
+
+## Instruments
+
+Nine main-workbench charts include keyboard-operable inline enlargement and local PNG export. Exports preserve the active theme, axes and plotted traces; use CSV for numerical analysis. [Expanded instrument capture](assets/screenshots/instrument-expanded.png) · [Four-frame product demonstration](assets/screenshots/instrument-demo.gif).
+
+<img src="assets/screenshots/instrument-demo.gif" alt="Actual browser captures: normal chart, expanded chart, restored chart and light theme" width="800">
+
+*Four discrete screenshots of a synthetic filter experiment; the animation demonstrates presentation controls, not live acquisition.*
+
+| Workspace | Engineering scope |
+| --- | --- |
+| Overview | Source, dominant input bin, Nyquist frequency, RMS and learning progress |
+| Signal analyzer | Signal synthesis, noise, FFT magnitude/phase, STFT, cursors and aliasing |
+| Filter design | Butterworth design, Bode response, pole/zero stability |
 | Signal mathematics | Complex IFFT, spectral reconstruction, linear convolution and RMSE |
-| Engineering academy | Six guided experiments, predictions, hints and exportable reports |
+| Engineering academy | Six guided experiments, per-experiment session drafts, prediction mastery, fixed measurements and exportable reports |
+| Advanced DSP | FIR/IIR, Welch PSD, STFT, quality metrics, streaming, LMS/NLMS, delay estimation and coherent-tone filter assessment |
 
-All processing stays in the browser. No runtime package install, external API or account is required. The project is educational rather than a calibrated measurement instrument.
+The V3 laboratory is isolated in a sandbox. Advanced streaming uses synthetic sample-clock signals, not physical acquisition. The main workbench supports local audio files and microphone input when browser permission and origin requirements are met.
 
-## 02 / Architecture
+## Advanced DSP experiments
 
-<img src="assets/diagrams/architecture.svg" alt="Architecture of the numerical core, controller, shared data, and academy" width="960">
+Four reproducible starting points cover coherent reference analysis, harmonic suppression, narrowband interference and spectral resolution. Loading a preset invalidates analysis, comparison, intelligence and streaming results; run analysis again before exporting. Draft readouts distinguish record spacing from zero-padded FFT grid spacing, and display duration and STFT hop. [Advanced design verification](docs/quality/V31_DESIGN.md#advanced-dsp--revision-5).
 
-The pure numerical modules are reusable in Node. The controller manages input, state and active-workspace drawing. The academy executes fixed experiments independently from live controls. See the [architecture handbook](docs/architecture/README.md) for component, sequence, state and build diagrams, and [design decisions](docs/architecture/DECISIONS.md) for trade-offs.
+### Reproduce and compare
 
-## 03 / Repository map
+<img src="assets/screenshots/experiment-notebook.png" alt="Experiment notebook with configuration import and export and reference RMS comparison controls" width="960">
 
-```text
-SignalLab/
-├── .github/workflows/     CI only (no deployment)
-├── assets/diagrams/       Versioned SVG artwork and technical diagrams
-├── docs/                  Engineering handbook
-│   ├── architecture/      Components, sequences and decisions
-│   ├── experiments/       Guided lab methodology
-│   ├── quality/           Test traceability and acceptance gate
-│   └── reference/         Numerical API contracts
-├── scripts/               Deterministic build
-├── src/
-│   ├── academy/           Fixed experiments and reports
-│   ├── dsp/               Independent numerical engine
-│   ├── styles/            Responsive layout and themes
-│   └── ui/                App controller and workspace views
-├── tests/
-│   ├── e2e/               Hosted browser tests
-│   ├── performance/       Repeatable numerical workload
-│   └── unit/              DSP and build regression tests
-├── web/                   All tracked HTML pages
-│   ├── index.html         Modular application entry point
-│   └── portable/          Standalone HTML distribution
-└── package.json           Developer commands (no runtime dependencies)
-```
+Save versioned JSON settings, load validated configurations locally, and capture a measured reference. Output RMS differences are displayed only for identical synthetic source settings; changing a draft clears current results. References are session-only; settings files do not contain measurement data. [Experiment management verification](docs/quality/V31_DESIGN.md#experiment-management--revision-6).
 
-## 04 / Quick start
+## Engineering Academy
+
+<img src="assets/screenshots/academy-dark.png" alt="Actual Engineering Academy catalog, prediction, numerical results and report controls" width="960">
+
+Six fixed experiments separate theoretical predictions from numerical measurements. Each experiment retains its draft and observations during the current tab session; mastery is saved locally where browser storage is available. Export Markdown reports to preserve your work. [Academy verification](docs/quality/V31_DESIGN.md#engineering-academy--revision-4).
+
+## Quick start
 
 ```sh
 git clone https://github.com/DanoV1m/SignalLab.git
@@ -61,47 +77,60 @@ cd SignalLab
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/web/. For offline use, open [the portable HTML source](web/portable/SignalLab.html) locally. Microphone access requires permission and a secure origin such as localhost or HTTPS. For future hosting, publish the generated dist/index.html artifact as the site root, only after owner approval. The public live-demo URL is not yet verified.
+Open http://localhost:8000/web/. For offline use, download and open [the self-contained HTML](web/portable/SignalLab.html). The [advanced DSP preview](labs/v3/web/SignalLab-V3-Preview.html) also works locally. Microphone access requires a supported browser and a secure origin such as localhost or HTTPS.
 
 ```sh
-npm test          # numerical and structural tests; Node 22+
-npm run build     # creates dist/index.html
-npm run benchmark # repeated numerical workload
+npm test          # Node 22+: numerical and structural regression
+npm run build     # deterministic standalone distribution at dist/index.html
+npm run benchmark # repeated numerical workloads
 ```
 
-## 05 / Mathematical foundation
+For full browser validation, install the development-only Playwright dependency and browsers per the [test strategy](docs/quality/TEST_MATRIX.md). Run the [local acceptance procedure](docs/RELEASE.md#professional-candidate--v31). There is no verified public demo URL.
 
-<img src="assets/diagrams/butterworth-reference.svg" alt="Calculated Butterworth low-pass reference curves for orders one, two, four and eight" width="960">
+## Engineering architecture
 
-*Analytic reference, not a screenshot or measured hardware result: digital Butterworth low-pass, 4096 Hz sampling, 300 Hz cutoff.*
+<img src="assets/diagrams/architecture-v31.svg" alt="Architecture of main workbench, isolated advanced lab, packaging and verification" width="960">
 
-The radix-2 FFT implements the DFT with O(N log N) complexity; the one-sided spectrum uses coherent-gain normalization. The Butterworth engine uses prewarped bilinear transformation and cascaded first/second-order sections; Bode plots evaluate those same coefficients. Complex IFFT and conjugate-group selection reconstruct real sampled records. Direct finite convolution has output length N+M-1.
+Independent numerical modules are reusable in Node; the UI coordinates state, input and visible plots. The advanced sandbox adds specialized spectral, filter, measurement and adaptive modules. The V3.1 diagram distinguishes the two runtime paths; see the [V3 architecture and capabilities](docs/SIGNALLAB_V3.md) for the advanced lab.
 
-See [equations, assumptions and limitations](docs/ENGINEERING.md) and the [DSP API reference](docs/reference/DSP_API.md).
+```text
+SignalLab/
+├── assets/            Brand, technical diagrams and real product screenshots
+├── docs/              Engineering theory, API contracts, design and verification
+├── labs/v3/           Advanced DSP laboratory, reference fixtures and tests
+├── scripts/           Deterministic packaging
+├── src/               Numerical core, UI, styles and academy
+├── tests/             Regression, browser and performance checks
+└── web/               Modular entry point and self-contained HTML
+```
 
-## 06 / Engineering verification
+## Mathematical foundation
 
-| Evidence | V2.0 baseline |
+<img src="assets/diagrams/butterworth-reference.svg" alt="Calculated digital Butterworth low-pass curves, orders one, two, four and eight" width="960">
+
+*Analytic reference, not hardware measurement: 4096 Hz sampling, 300 Hz cutoff.*
+
+- Radix-2 FFT with O(N log N) complexity and coherent-gain normalization.
+- Prewarped bilinear Butterworth design, cascaded sections, and Bode response from the same coefficients.
+- Complex inverse FFT and conjugate-group selection, linear convolution and RMSE.
+- Welch/STFT with bounded workloads and shared FFT computations; coherent signal quality, adaptive filters and correlation-based delay estimation.
+
+[Mathematical theory](docs/ENGINEERING.md) · [DSP API](docs/reference/DSP_API.md) · [Experiments](docs/experiments/README.md) · [Intelligence methodology](docs/reference/V3_INTELLIGENCE.md)
+
+## Verification
+
+| Evidence | Scope |
 | --- | --- |
-| Numerical regression | 40/40 passed |
-| Hosted Chromium checks | 12/12 passed |
-| CI jobs | 2/2 passed |
-| Repeated local numerical workloads | 200/200 finite, reconstruction RMS error below 1e-10 |
+| [V3.0 main CI](https://github.com/DanoV1m/SignalLab/actions/runs/46646885500) | Historical baseline: 357 Node tests, 102 Chromium checks, 2 integrated scenarios |
+| V3.1 RC1, before redesign | Owner-supplied Windows acceptance: 803 checks, 34 gates, 0 failures across Node and three browser engines |
+| V3.1 Professional, Rev 6 | 700 focused local checks and 6 separate acceptance-parser checks; hosted and cross-engine review still pending |
+| V3.1 Professional, Rev 7 | 712 focused local checks (700 product + 12 acceptance-contract); hosted and cross-engine review pending |
+| Rev 7 engineering and UX follow-up | 47 gates, 1,770 expected checks; target, not a completed full run |
 
-Baseline remote evidence: [GitHub Actions run #4](https://github.com/DanoV1m/SignalLab/actions/runs/46005046497). Benchmark scope and historical limitations: [verification report](docs/VERIFICATION.md). [Repository restructuring run #11](https://github.com/DanoV1m/SignalLab/actions/runs/46008040139) passed 43 numerical/structural tests and 24 hosted browser checks (12 per distribution). Documentation organization adds two checks for Markdown placement and relative links; see the current PR checks for this revision. Browser screenshots are generated in CI and collected as artifacts.
+The earlier RC1 Windows results do not certify the design changes. Re-run the full product checks and exact-candidate remote CI before merge. Historical evidence and limitations: [verification report](docs/VERIFICATION.md), [V3 acceptance](docs/quality/V3_ACCEPTANCE.md), [V3.1 candidate](docs/quality/V31_CANDIDATE.md).
 
-## 07 / Documentation and development
+## Project information
 
-All supplementary Markdown documentation lives under `docs/`; the root README is the only exception. See [web entry points](docs/reference/WEB.md) for browser and build instructions.
+[Portfolio case study](docs/PORTFOLIO.md) · [Contributing](docs/CONTRIBUTING.md) · [Security](docs/SECURITY.md) · [Changelog](docs/CHANGELOG.md) · [Release checklist](docs/RELEASE.md)
 
-Read the [engineering handbook](docs/README.md) for the complete map, [test strategy](docs/quality/TEST_MATRIX.md), [contributing guide](docs/CONTRIBUTING.md), [privacy and security notes](docs/SECURITY.md), [changelog](docs/CHANGELOG.md) and [release checklist](docs/RELEASE.md).
-
-Physical microphone tests, non-Chromium browsers, prolonged browser workloads and formal accessibility/security audits remain open. No license has been selected. No deployment or portfolio changes are performed by CI.
-
-## V3 release candidate — advanced DSP laboratory
-
-The sandboxed V3 laboratory preserves the original five workspaces and adds extended FIR/IIR design, Welch/STFT, signal-quality metrics, streaming, adaptive filtering and coherent-tone filter recommendations. Open the V3 laboratory link in the existing application.
-
-[Capabilities and architecture](docs/SIGNALLAB_V3.md) · [Intelligence methodology](docs/reference/V3_INTELLIGENCE.md) · [Acceptance gates](docs/quality/V3_ACCEPTANCE.md)
-
-Release candidate only; final CI evidence belongs to the exact candidate commit, not the baseline badge above. No automatic deployment.
+Educational software, not a calibrated measurement instrument. Physical microphone testing, complete browser parity, formal accessibility and security reviews remain open. No license has been selected. CI does not publish a site; external hosting safety requires separate verification and owner approval.

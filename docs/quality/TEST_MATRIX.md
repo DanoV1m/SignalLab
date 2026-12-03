@@ -26,4 +26,17 @@ python tests/e2e/browser_smoke.py --hosted
 python tests/e2e/browser_smoke.py --hosted --modular
 ```
 
-Both jobs must succeed for the current PR head. Do not merge on stale status. CI collects real screenshots as the browser-screenshots artifact. Manual follow-up: physical microphone, Firefox/Safari, prolonged rendering, keyboard/screen-reader audit, and live HTTPS after owner-approved deployment.
+All expected jobs (numerical verification, Chromium, Firefox and WebKit) must succeed for the current PR head. Do not merge on stale status. CI collects real screenshots as the browser-screenshots artifact. Manual follow-up: physical microphone, Firefox/Safari, prolonged rendering, keyboard/screen-reader audit, and live HTTPS after owner-approved deployment.
+
+## Professional candidate matrix
+
+| Gate family | Browser coverage | Expected checks |
+| --- | --- | ---: |
+| Numerical and structural regression | Node.js | 478 |
+| Launcher and acceptance contract | Python | 21 |
+| Responsive UI, instruments, academy, advanced DSP and experiment management | 3 engines × 2 distributions | 897 |
+| Chart accessibility, preview and integrated smoke | 3 engines | 339 |
+| Legacy hosted and native audio | Chromium only | 35 |
+| **Total planned** | **47 gates including build and generation** | **1,770** |
+
+The academy hosted run includes an additional storage reload check. See the [release checklist](../RELEASE.md) for the complete local runner. Physical microphone, formal accessibility and security audits, and external deployment are outside this acceptance claim.

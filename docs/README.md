@@ -9,6 +9,8 @@
 | [Experiment handbook](experiments/README.md) | Six guided experiments and expected outcomes |
 | [Verification](VERIFICATION.md) | Historical measured results and remote evidence |
 | [Test strategy](quality/TEST_MATRIX.md) | Test coverage, commands, acceptance gates and limitations |
+| [V3.1 design and validation](quality/V31_DESIGN.md) | Professional UI, experiment replay and acceptance scope |
+| [V3.1 engineering candidate](quality/V31_CANDIDATE.md) | Engineering integrity and historical RC1 scope |
 | [Portfolio case study](PORTFOLIO.md) | Problem, implementation and outcomes |
 | [Release checklist](RELEASE.md) | Owner approval and publication steps |
 | [Changelog](CHANGELOG.md) | Development history |
