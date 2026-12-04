@@ -53,3 +53,7 @@ The project has not undergone formal security or accessibility certification, ph
 [Live demo](https://danov1m.github.io/SignalLab/) · [Repository](https://github.com/DanoV1m/SignalLab) · [Self-contained HTML](../web/portable/SignalLab.html) · [Advanced preview](../labs/v3/web/SignalLab-V3-Preview.html) · [Release checklist](RELEASE.md)
 
 This case study is prepared for portfolio review; no external portfolio or deployment is modified.
+
+## Sampling experiment
+
+[Filtering before versus after decimation](experiments/ANTI_ALIAS_DECIMATION.md) isolates a 128 Hz wanted tone and a 896 Hz interferer that becomes indistinguishable after downsampling. The experiment reports how much folding the prefilter prevents, using synthetic inputs and the shipped DSP kernels.

@@ -24,6 +24,8 @@ flowchart LR
 
 This is the recommended learning workflow, not a strict lock on controls.
 
+A separate reproducible extension, [Filter before reducing the sample rate](ANTI_ALIAS_DECIMATION.md), compares filtering before and after software decimation using the shipped DSP kernels.
+
 Run `npm test` to reproduce the six fixed experiment checks. Open Engineering Academy to run the same experiments interactively and export a Markdown report with observations.
 
 Suggested future exercises (not implemented): compare Hann and rectangular windows for off-grid tones; explore two-tone spacing and filter transient response. Report conditions rather than assuming bin spacing is resolving power.

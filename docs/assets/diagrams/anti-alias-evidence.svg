@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc"><title id="title">Filter before reducing the sample rate</title><desc id="desc">Folded interferer relative to the wanted tone. Filtering afterward does not separate the tones, but filtering beforehand markedly reduces the alias.</desc>
+<rect width="760" height="340" rx="18" fill="#101f34"/><g font-family="system-ui,sans-serif"><text x="30" y="43" fill="#f8fbff" font-size="25" font-weight="750">Filter before reducing the sample rate</text><text x="30" y="69" fill="#b7cbe1" font-size="14">8,192 to 1,024 samples/s · 896 Hz interferer folds to 128 Hz</text>
+<line x1="276" x2="276" y1="91" y2="278" stroke="#304968"/><text x="276" y="300" text-anchor="middle" fill="#b7cbe1" font-size="13">-60</text>
+<line x1="389" x2="389" y1="91" y2="278" stroke="#304968"/><text x="389" y="300" text-anchor="middle" fill="#b7cbe1" font-size="13">-45</text>
+<line x1="502" x2="502" y1="91" y2="278" stroke="#304968"/><text x="502" y="300" text-anchor="middle" fill="#b7cbe1" font-size="13">-30</text>
+<line x1="615" x2="615" y1="91" y2="278" stroke="#304968"/><text x="615" y="300" text-anchor="middle" fill="#b7cbe1" font-size="13">-15</text>
+<line x1="728" x2="728" y1="91" y2="278" stroke="#304968"/><text x="728" y="300" text-anchor="middle" fill="#b7cbe1" font-size="13">0</text>
+<text x="30" y="134" fill="#f8fbff" font-size="16">No prefilter</text><rect x="276" y="116" width="433.18" height="24" rx="4" fill="#ffc48a"/><text x="697.18" y="133" text-anchor="end" fill="#142234" font-weight="700" font-size="14">-2.50 dBc</text>
+<text x="30" y="194" fill="#f8fbff" font-size="16">Filter after decimation</text><rect x="276" y="176" width="433.18" height="24" rx="4" fill="#ffc48a"/><text x="697.18" y="193" text-anchor="end" fill="#142234" font-weight="700" font-size="14">-2.50 dBc</text>
+<text x="30" y="254" fill="#f8fbff" font-size="16">Filter before decimation</text><rect x="276" y="236" width="95.66" height="24" rx="4" fill="#5ce4df"/><text x="383.66" y="253" text-anchor="start" fill="#5ce4df" font-weight="700" font-size="14">-47.30 dBc</text>
+<text x="502" y="322" text-anchor="middle" fill="#b7cbe1" font-size="13">Folded interferer relative to wanted tone (dBc); lower is better</text></g></svg>
