@@ -56,3 +56,27 @@ test('the portfolio filter example matches the measured preset and published cha
   assert.ok(portfolio.includes(row), 'Case study must contain: ' + row);
  }
 });
+
+test('anti-alias experiment measures folding and checks its committed evidence', () => {
+ const {measureDecimation, renderChart} = require('../../scripts/anti-alias-evidence.cjs');
+ const data = measureDecimation();
+ const [raw, after, before] = data.rows;
+ assert.ok(data.maxAliasDifference < 2e-12);
+ const near = (x,y,tolerance=1e-9) => assert.ok(Math.abs(x-y)<tolerance, `${x} vs ${y}`);
+ near(raw.wantedBin,1);
+ near(raw.aliasBin,.75);
+ near(raw.mixtureBin,1.75);
+ near(raw.dbc,after.dbc);
+ const gain = hz => 1/Math.sqrt(1+(Math.tan(Math.PI*hz/data.highRate)/
+     Math.tan(Math.PI*data.cutoffHz/data.highRate))**(2*data.order));
+ near(before.wantedBin,gain(data.wantedHz));
+ near(before.aliasBin,.75*gain(data.interfererHz));
+ assert.ok(before.dbc < -47 && before.wantedBin > .99);
+ const svg = fs.readFileSync(path.join(root,'docs/assets/diagrams/anti-alias-evidence.svg'),'utf8');
+ assert.equal(svg.replace(/\r\n/g,'\n'),renderChart(data));
+ const report = fs.readFileSync(path.join(root,'docs/experiments/ANTI_ALIAS_DECIMATION.md'),'utf8');
+ for (const row of data.rows) {
+  const expected = `| ${row.name} | ${row.wantedBin.toFixed(4)} | ${row.aliasBin.toFixed(4)} | ${row.mixtureBin.toFixed(4)} | ${row.dbc.toFixed(2).replace('-','−')} dBc |`;
+  assert.ok(report.includes(expected),expected);
+ }
+});
