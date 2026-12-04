@@ -4,10 +4,10 @@
   "private": true,
   "description": "Browser-based DSP engineering workbench",
   "scripts": {
-    "test": "node --test --test-reporter=tap tests/unit/dsp.test.cjs tests/unit/dominant-v31.test.cjs tests/unit/audio-v31.test.cjs tests/unit/layout.test.cjs tests/unit/docs.test.cjs && npm run test:v3",
+    "test": "node --test --test-reporter=tap tests/unit/dsp.test.cjs tests/unit/dominant-v31.test.cjs tests/unit/audio-v31.test.cjs tests/unit/layout.test.cjs tests/unit/docs.test.cjs tests/unit/serve.test.cjs && npm run test:v3",
     "build": "node scripts/build.cjs",
     "benchmark": "node tests/performance/benchmark.cjs",
-    "serve": "python -m http.server 8000",
+    "serve": "node scripts/serve.cjs",
     "test:v3": "node labs/v3/scripts/run-tests.cjs"
   },
   "engines": {

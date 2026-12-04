@@ -78,10 +78,10 @@ Six fixed experiments separate theoretical predictions from numerical measuremen
 ```sh
 git clone https://github.com/DanoV1m/SignalLab.git
 cd SignalLab
-python -m http.server 8000
+npm run serve
 ```
 
-The clone uses the default branch. To preview a different branch locally, first switch to that branch from the repository folder. Open [the workbench on localhost](http://localhost:8000/web/). For offline use without a local server, open [the standalone file on GitHub](web/portable/SignalLab.html), use **Download raw file**, and open the downloaded HTML in your browser. The [advanced DSP preview](labs/v3/web/SignalLab-V3-Preview.html) also works locally. Microphone access requires a supported browser and a secure origin such as localhost or HTTPS.
+The clone uses the default branch. To preview a different branch locally, first switch to that branch from the repository folder. Open [the local workbench](http://127.0.0.1:8000/). This command needs Node.js 22 or newer, listens only on this computer and serves the generated workbench HTML, not the repository directory. Stop it with **Ctrl+C** when finished. If you previously started a Python file server from the repository root, stop that server before starting this preview. For offline use without a local server, open [the standalone file on GitHub](web/portable/SignalLab.html), use **Download raw file**, and open the downloaded HTML in your browser. The [advanced DSP preview](labs/v3/web/SignalLab-V3-Preview.html) also works locally. Microphone access requires a supported browser and a secure origin such as localhost or HTTPS.
 
 ```sh
 npm test          # Node 22+: numerical and structural regression
