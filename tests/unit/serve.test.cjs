@@ -3,8 +3,15 @@ const { once } = require('node:events');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const { scripts } = require('../../package.json');
 const { build } = require('../../scripts/build.cjs');
 const { startPreview } = require('../../scripts/serve.cjs');
+
+test('npm run serve uses the tested preview without lifecycle hooks', () => {
+  assert.equal(scripts.serve, 'node scripts/serve.cjs');
+  assert.equal(Object.hasOwn(scripts, 'preserve'), false, 'Unexpected pre-serve hook');
+  assert.equal(Object.hasOwn(scripts, 'postserve'), false, 'Unexpected post-serve hook');
+});
 
 test('preview listens on IPv4 loopback and serves only the generated workbench', async (t) => {
   const server = startPreview(0);
