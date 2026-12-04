@@ -2,7 +2,7 @@
 
 Generate a signal, see its frequency spectrum, and test how a digital filter changes it. SignalLab is an electrical engineering portfolio project that connects DSP theory with repeatable, visual experiments.
 
-**[▶ Open the live demo](https://danov1m.github.io/SignalLab/)** · [Offline setup](#quick-start) · [Portfolio case study](docs/PORTFOLIO.md)
+**[Open the live demo](https://danov1m.github.io/SignalLab/)** · [Offline setup](#quick-start) · [Portfolio case study](docs/PORTFOLIO.md)
 
 The workbench runs entirely in your browser. You do not need an account, a backend or a runtime install. The sample experiment below uses a synthetic signal, so you can try it without a microphone or any files.
 
