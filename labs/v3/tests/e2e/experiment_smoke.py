@@ -4,7 +4,7 @@ from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-from engine import launch_browser
+from engine import launch_browser, wait_for_condition
 root=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser();p.add_argument('--modular',action='store_true');p.add_argument('--screenshot',type=Path);args=p.parse_args()
 count=0;server=None
@@ -36,15 +36,15 @@ try:
         check('actual configuration download',config['schema']=='signallab-experiment/1' and len(config['settings'])==16 and config['settings']['filter']=='butterworth')
         preset('resolution');run()
         def upload(raw):el('experimentFile').set_input_files({'name':'settings.json','mimeType':'application/json','buffer':raw})
-        upload(data);page.wait_for_function("document.querySelector('#experimentNotice').textContent.startsWith('Settings loaded')")
+        upload(data);wait_for_condition(page, "document.querySelector('#experimentNotice').textContent.startsWith('Settings loaded')")
         check('import restores all fields',page.evaluate("Object.fromEntries(new FormData(document.querySelector('#controls')))")=={k:str(v) for k,v in config['settings'].items()})
         check('import invalidates stale results',el('json').is_disabled() and el('experimentPin').is_disabled())
         run();check('replay fresh comparison',float(el('experimentDelta').inner_text())!=0 and el('json').is_enabled())
-        upload(b'{');page.wait_for_function("document.querySelector('#experimentNotice').textContent==='Invalid JSON.'")
+        upload(b'{');wait_for_condition(page, "document.querySelector('#experimentNotice').textContent==='Invalid JSON.'")
         check('invalid import preserves current state',el('json').is_enabled() and page.locator('#controls [name=filter]').input_value()=='butterworth')
-        upload(b' '*8193);page.wait_for_function("document.querySelector('#experimentNotice').textContent.includes('8 KiB')")
+        upload(b' '*8193);wait_for_condition(page, "document.querySelector('#experimentNotice').textContent.includes('8 KiB')")
         check('oversize rejected',el('json').is_enabled())
-        bad=json.loads(data);bad['settings']['q']='4';upload(json.dumps(bad).encode());page.wait_for_function("document.querySelector('#experimentNotice').textContent.includes('Invalid type')")
+        bad=json.loads(data);bad['settings']['q']='4';upload(json.dumps(bad).encode());wait_for_condition(page, "document.querySelector('#experimentNotice').textContent.includes('Invalid type')")
         check('wrong type rejected atomically',el('json').is_enabled())
         el('experimentClear').click();check('clear reference',el('experimentClear').is_disabled() and el('experimentDelta').inner_text()=='—')
         el('experimentPin').click();page.locator('#controls [name=k]').fill('300');run();check('failed analysis clears current',el('experimentPin').is_disabled() and el('experimentDelta').inner_text()=='—')
