@@ -37,6 +37,8 @@ test('preview listens on IPv4 loopback and serves only the generated workbench',
     assert.equal(result.status, 200);
     assert.equal(result.headers['content-type'], 'text/html; charset=utf-8');
     assert.equal(result.headers['cache-control'], 'no-store');
+    assert.equal(result.headers['referrer-policy'], 'no-referrer');
+    assert.ok(result.headers['content-security-policy'].includes("default-src 'none'"));
     assert.deepEqual(result.body, expected);
   }
   const head = await request('/', 'HEAD');

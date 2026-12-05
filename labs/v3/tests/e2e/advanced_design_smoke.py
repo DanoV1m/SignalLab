@@ -4,7 +4,7 @@ from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-from engine import launch_browser
+from engine import launch_browser, wait_for_condition
 root=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser();p.add_argument('--modular',action='store_true');p.add_argument('--screenshot',type=Path);args=p.parse_args()
 count=0;server=None
@@ -28,7 +28,7 @@ try:
         check('initial derived frequency',el('draftFundamental').inner_text()=='256.000 Hz')
         check('initial duration and spacing',el('draftDuration').inner_text()=='0.2500 s' and el('draftRecord').inner_text()=='4.000 Hz')
         check('initial grid and hop',el('draftGrid').inner_text()=='4.000 Hz' and el('draftHop').inner_text()=='128 samples')
-        el('compare').click();el('intelRun').click();el('liveStart').click();page.wait_for_function("document.querySelector('#liveSamples').textContent!=='—'")
+        el('compare').click();el('intelRun').click();el('liveStart').click();wait_for_condition(page, "document.querySelector('#liveSamples').textContent!=='—'")
         preset('notch')
         check('preset invalidates analysis exports',el('json').is_disabled() and el('csv').is_disabled() and el('metrics').locator('output').count()==0)
         check('preset clears comparison and intelligence',el('compareExport').is_disabled() and el('intelExport').is_disabled() and el('comparison').locator('tr').count()==0)
