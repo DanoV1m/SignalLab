@@ -5,8 +5,8 @@ const { build } = require('./build.cjs');
 const host = '127.0.0.1';
 const CSP = [
   "default-src 'none'",
-  "script-src 'unsafe-inline'",
-  "style-src 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
   "connect-src 'none'",
