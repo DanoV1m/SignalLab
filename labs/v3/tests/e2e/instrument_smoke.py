@@ -4,7 +4,7 @@ import argparse, threading, struct
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-from engine import launch_browser
+from engine import launch_browser, wait_for_condition
 root=Path(__file__).resolve().parents[4]
 p=argparse.ArgumentParser();p.add_argument('--modular',action='store_true');p.add_argument('--screenshot',type=Path);args=p.parse_args()
 count=0
@@ -15,7 +15,7 @@ def check(label,condition):
     count+=1;print('PASS',label,flush=True)
 def wait_for_chart_size(page, cid, before, expanded):
     # Backing bitmap redraw is scheduled separately from the CSS size change.
-    page.wait_for_function('''([id,original,expanded])=>{
+    wait_for_condition(page, '''([id,original,expanded])=>{
         const c=document.getElementById(id), toggle=document.querySelector(".instrument-button[aria-controls="+id+"]");
         return c.classList.contains("instrument-expanded")===expanded &&
             (expanded ? c.clientHeight>original : c.clientHeight===original) &&
@@ -48,9 +48,9 @@ try:
             with page.expect_download() as download:
                 page.get_by_role('button',name='Export Time domain PNG').click()
             d=download.value;raw=d.path().read_bytes();w,h=struct.unpack('>II',raw[16:24]);check(theme+' actual PNG export',d.suggested_filename=='signallab-time.png' and raw[:8]==b'\x89PNG\r\n\x1a\n' and (w,h)==tuple(canvas.evaluate('(e)=>[e.width,e.height]')) and len(raw)>1000)
-        page.set_viewport_size({'width':390,'height':844});page.wait_for_function('innerWidth===390')
+        page.set_viewport_size({'width':390,'height':844});wait_for_condition(page, 'innerWidth===390')
         page.locator('button[aria-controls=time].instrument-button').click()
-        page.wait_for_function('document.getElementById("time").clientHeight>=380')
+        wait_for_condition(page, 'document.getElementById("time").clientHeight>=380')
         check('mobile expanded chart stays within viewport',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1') and canvas.evaluate('(e)=>e.clientHeight')>=380)
         check('no uncaught errors',not errors)
         if args.screenshot:

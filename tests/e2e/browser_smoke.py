@@ -4,6 +4,14 @@ import json,time,statistics
 import os, subprocess, argparse, threading, wave, io, math, struct
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
+def wait_for_condition(page, expression, timeout=10000):
+ deadline = time.monotonic() + timeout / 1000.0
+ while True:
+  try:
+   if page.evaluate(expression): return True
+  except Exception: pass
+  if time.monotonic() >= deadline: raise TimeoutError(expression)
+  page.wait_for_timeout(50)
 parser=argparse.ArgumentParser()
 parser.add_argument("--hosted",action="store_true",help="Test a real localhost origin (required in CI)")
 parser.add_argument("--modular",action="store_true",help="Serve modular source")
@@ -47,7 +55,7 @@ with sync_playwright() as p:
   w.writeframes(b''.join(struct.pack('<h',round(12000*math.sin(2*math.pi*500*i/8000))) for i in range(8000)))
  page.locator('#n').select_option('4096'); page.wait_for_timeout(100)
  page.locator('#audioFile').set_input_files({'name':'test-tone.wav','mimeType':'audio/wav','buffer':wav.getvalue()})
- page.wait_for_function("document.getElementById('source').textContent.includes('test-tone.wav')")
+ wait_for_condition(page, "document.getElementById('source').textContent.includes('test-tone.wav')")
  assert abs(float(page.locator('#peak').inner_text().split()[0])-500)<=float(page.locator('#resolution').inner_text().split()[0]), page.locator('#peak').inner_text()
  with page.expect_download() as csv: page.locator('#csv').click()
  assert csv.value.suggested_filename.endswith('.csv')
@@ -58,7 +66,7 @@ with sync_playwright() as p:
   page.locator('[data-nav=academy]').click(); assert '1 / 6' in page.locator('#labProgress').inner_text()
   print('PASS origin reload persistence',flush=True)
   page.locator('[data-nav=analyze]').click(); page.locator('#mic').click()
-  page.wait_for_function("document.getElementById('source').textContent.includes('microphone')",timeout=15000)
+  wait_for_condition(page, "document.getElementById('source').textContent.includes('microphone')",timeout=15000)
   assert page.locator('#fs').is_disabled()
   page.locator('#mic').click(); assert page.locator('#fs').is_enabled()
   assert 'synthetic' in page.locator('#source').inner_text()

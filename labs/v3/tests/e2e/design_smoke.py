@@ -4,7 +4,7 @@ import argparse, os, atexit, threading
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-from engine import launch_browser
+from engine import launch_browser, wait_for_condition
 root=Path(__file__).resolve().parents[4]
 parser=argparse.ArgumentParser();parser.add_argument('--screenshots',type=Path);parser.add_argument('--modular',action='store_true',help='Load actual modular assets through localhost');args=parser.parse_args()
 count=0
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     check('sidebar opens advanced lab',page.locator('#signallab-v3-lab').evaluate('(e)=>e.open'))
     check('sidebar reports advanced lab expanded',page.locator('.nav-lab').get_attribute('aria-expanded')=='true')
     page.locator('#signallab-v3-lab summary').click()
-    page.wait_for_function("document.querySelector('.nav-lab').getAttribute('aria-expanded')==='false'")
+    wait_for_condition(page, "document.querySelector('.nav-lab').getAttribute('aria-expanded')==='false'")
     check('sidebar reports advanced lab collapsed',page.locator('.nav-lab').get_attribute('aria-expanded')=='false')
     page.locator('[data-nav=analyze]').click();page.locator('#time').wait_for(state='visible')
     check('analyzer visible',page.locator('#time').is_visible())
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     assert page.evaluate(refs_valid, plot_refs), 'plot aria-describedby must name the expected unique readouts'
     # Navigation reveals the canvases synchronously but the next animation frame
     # computes the STFT status. Wait for the readout, not a fixed delay.
-    page.wait_for_function("document.querySelector('#stftInfo')?.textContent.trim().length > 0", timeout=3000)
+    wait_for_condition(page, "document.querySelector('#stftInfo')?.textContent.trim().length > 0", timeout=3000)
     check('plot data alternatives reference existing visible readouts',
           page.evaluate(refs_valid, plot_refs) and all(
               page.locator('#' + ref).is_visible() and page.locator('#' + ref).text_content().strip()
@@ -72,7 +72,7 @@ with sync_playwright() as p:
     page.evaluate('''()=>{window.designDashes=[];const old=CanvasRenderingContext2D.prototype.setLineDash;CanvasRenderingContext2D.prototype.setLineDash=function(a){designDashes.push([...a]);return old.call(this,a)};drawAnalysis()}''')
     check('main traces use distinct line styles',page.evaluate('designDashes.some(a=>a.join(",")==="7,4")&&designDashes.some(a=>a.length===0)'))
     page.evaluate('scrollTo(0,0)');shot(page,'analyzer-dark.png')
-    page.locator('#themeToggle').click();page.wait_for_function("document.documentElement.dataset.theme==='light'")
+    page.locator('#themeToggle').click();wait_for_condition(page, "document.documentElement.dataset.theme==='light'")
     check('light theme',page.locator('html').get_attribute('data-theme')=='light')
     page.evaluate('scrollTo(0,0)');shot(page,'analyzer-light.png')
     page.set_viewport_size({'width':390,'height':844})
@@ -94,7 +94,7 @@ with sync_playwright() as p:
     page.locator('#controlsToggle').click()
     for width in (390,768,1200,1440):
         page.set_viewport_size({'width':width,'height':844 if width==390 else 960})
-        page.wait_for_function('(width)=>innerWidth===width',arg=width)
+        wait_for_condition(page, '(width)=>innerWidth===width',arg=width)
         for module in ('dashboard','analyze','filter','math','academy'):
             page.locator(f'[data-nav={module}]').click();page.locator(f'#module-{module}').wait_for(state='visible')
             check(f'{width}px {module}: no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
